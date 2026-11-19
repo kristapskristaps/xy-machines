@@ -15,6 +15,16 @@ class PitchTracker {
     static constexpr u32 range_mask = (ring_mask + 1) / points_per_block - 1;
     static_assert(snapshot_size % points_per_block == 1, "Snapshot has one leading point and whole blocks");
 
+    // Each difference fits in i16, and the window's total fits in u32.
+    static u32 squared_distance(const i16* left, const i16* right) {
+        u32 total = 0;
+        for (u32 i = 0; i < window; ++i) {
+            const i32 delta = static_cast<i32>(left[i]) - right[i];
+            total += static_cast<u32>(q15::product(delta, delta));
+        }
+        return total;
+    }
+
     struct Range {
         i32 low, high;
         void include(i32 minimum, i32 maximum) {
@@ -140,7 +150,7 @@ public:
         for (u32 i = 0; i < budget && lag_ <= maximum_lag; ++i, ++lag_) {
             const u32 offset = maximum_lag - lag_;
             const i16* aligned = (offset & 1) ? shifted_snapshot_ + offset + 1 : snapshot_ + offset;
-            const i32 difference = static_cast<i32>(q15::squared_distance<window>(
+            const i32 difference = static_cast<i32>(squared_distance(
                 shifted_snapshot_ + maximum_lag + 1, aligned));
             difference_sum_ += static_cast<u32>(difference) >> 5;
             if (lag_ > minimum_lag && previous_difference_ <= older_difference_ &&

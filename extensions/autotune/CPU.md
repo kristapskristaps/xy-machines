@@ -1,6 +1,47 @@
 # Auto Tune hardware measurements
 
-## Vocal FX
+## v0.2.1 review measurement
+
+Measured on OP-XY OS 1.2.1, SDK `429783f8`, with the production DSP at
+`3bea2e7b9550ed7dbe5b9f92fcb72c08ce5fcbe5`. The diagnostic used a private tuner
+and dynamics instance, 1,500 blocks per case, and timed preparation and processing.
+Stock routing and mixing are excluded. The complete capture contained 31 reports,
+including 21 Auto Tune workloads. No Auto Tune peaks clipped.
+
+Diagnostic OS SHA-256:
+`e9b44fb5777da28aa20d4ade0cfb2ad572f8b988b93d4aff95b81589b62041f1`.
+
+| Workload | Average | Worst observed block |
+| --- | ---: | ---: |
+| Auto Tune: Off, phrase | 0.026% | 0.122% |
+| Auto Tune: Smooth, phrase | 2.942% | 5.032% |
+| Auto Tune: Hard, phrase | 3.691% | 6.561% |
+| Auto Tune: Hard, quiet | 3.682% | 6.345% |
+| Auto Tune: Hard, low vowel | 3.813% | 6.073% |
+| Auto Tune: Hard, noise | 2.731% | 4.709% |
+| Auto Tune: Hard, silence | 0.847% | 2.448% |
+| Auto Tune: Hard, third up | 5.270% | 8.270% |
+| Auto Tune: Hard, third down | 5.264% | 9.056% |
+| Auto Tune: Hard, double | 5.463% | 9.056% |
+| Auto Tune: Hard, thirds | 6.726% | 10.465% |
+| Auto Tune: Hard, triad | 6.748% | 10.370% |
+| Auto Tune: Hard, octaves | 6.699% | 9.491% |
+| Auto Tune: Hard, Choir | 8.208% | 11.341% |
+| Auto Tune: Off, Choir | 6.281% | 9.918% |
+| Auto Tune: Hard, Choir and dynamics, loud | 9.004% | 12.862% |
+| Auto Tune: Hard, Choir and dynamics, quiet | 8.829% | 12.425% |
+| Auto Tune: Hard, Choir and dynamics, low vowel | 9.168% | 12.543% |
+| Auto Tune: Hard, Choir and dynamics, noise | 3.507% | 5.426% |
+| Auto Tune: Hard, Choir and dynamics, silence | 1.447% | 3.383% |
+| Auto Tune: Off, dynamics, loud | 0.829% | 2.565% |
+
+The highest average was **9.168%**, on the low vowel with Hard tuning, Choir
+and dynamics. The worst observed block was **12.862%**, on the loud phrase
+with those settings. Hard tuning without harmonies reached **3.813%** average
+(low vowel) and **6.561%** peak (phrase). These observations describe the tested
+workloads. Choir remains CPU-high.
+
+## Earlier Vocal FX measurements
 
 **Choir is CPU-high**, especially with Hard tuning, Compress and De-ess enabled.
 The table reports DSP time as a share of the stock 580,352-cycle audio block

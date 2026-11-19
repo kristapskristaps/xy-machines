@@ -5,5 +5,5 @@
   "note": "CPU-high with Choir, especially with Hard tuning and dynamics. About 15 ms base delay.",
   "claims": [],
   "actions": [],
-  "live_input": {"controls": true, "extra_controls": true}
+  "live_input": {"controls": true}
 }

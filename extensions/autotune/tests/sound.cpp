@@ -106,7 +106,7 @@ bool hard_flattens_vibrato() {
     return false;
 }
 
-bool noise_and_reset(u32 retune, i32 attenuation, const live_input::ExtraValues& extra = {}) {
+bool noise_and_reset(u32 retune, i32 attenuation, const VocalChoices& extra = {}) {
     reset_input();
     prepare_input(2, retune, 15, 0, extra);
     u32 noise = 42;
@@ -259,7 +259,7 @@ bool hard_lock_has_no_sharp_edge() {
         expect(relock_peak < 5500, "Hard retune reacquires a new note without a sharp edge");
 }
 
-double dynamics_level(double frequency, i32 amplitude, const live_input::ExtraValues& extra) {
+double dynamics_level(double frequency, i32 amplitude, const VocalChoices& extra) {
     reset_input();
     prepare_input(0, 0, 15, 0, extra);
     double energy = 0;

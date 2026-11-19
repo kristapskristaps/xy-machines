@@ -22,9 +22,13 @@ constexpr const char* blend[] = {"0%", "10%", "20%", "30%", "40%", "50%", "60%",
 constexpr const char* dynamics_modes[] = {"off", "soft"};
 }
 extern constexpr Hooks hooks = Hooks();
+constexpr const char* amounts[] = {"0%", "7%", "13%", "20%", "27%", "33%", "40%", "47%", "53%", "60%", "67%", "73%", "80%", "87%", "93%", "100%"};
 extern constexpr live_input::Controls input_controls = {
+    {"tune", "retune", "amount"},
     {scales, sizeof(scales) / sizeof(*scales)},
     {speeds, sizeof(speeds) / sizeof(*speeds)},
+    {amounts, sizeof(amounts) / sizeof(*amounts)},
+    "m1 > quick", "m1 > vocal fx",
 };
 extern constexpr live_input::ExtraControls input_extra_controls = {
     {"harmony", "blend", "compress", "de-ess"},

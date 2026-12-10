@@ -1221,6 +1221,54 @@
         "tools/audition.py": "06813bf9c9137111de5b1afb339aa8dccf7e1a9c58bceadb2a4a297120029b2b",
         "tools/render.cpp": "ea8f988b31cece29375522fc9f5a3a9498e65ab20e41b3446035353c448514ac"
       }
+    },
+    {
+      "id": "tiltmic",
+      "source": "https://github.com/kristapskristaps/xy-tilt-microphone",
+      "commit": "9e7b0996e390c3c86cbe8ee931d0262fbedc9edd",
+      "refs": {
+        "refs/tags/v0.1.2": "9e7b0996e390c3c86cbe8ee931d0262fbedc9edd"
+      },
+      "source_status": [],
+      "destination": "extensions/tiltmic",
+      "files": {
+        ".gitignore": "340166de1ffd8150d74713012dbf2115b99cf52e4d7ae71f28cb8bd7b4e70753",
+        "AGENTS.md": "30d78bb1756ac5a18a796428d912e42f2d7c08e5a527dd957ab8377f7194b9fa",
+        "LICENSE": "afac4d20ab410b587b9dd19a83cafab2d256579d34cdc92bf1ea8b8a5a694e2a",
+        "QA.md": "c21a55a8d61e4adf1c2f4eb63917a15436e71b7f4c5e280e5321814b4e840240",
+        "README.md": "919e860f28636ca1adc93e4fa8f7c7fc0a15141752ddded259d037d785d50d53",
+        "calibration/README.md": "902e08b924464f533d75adb7654ed9165cbb417f8ca843821a8c89d18ced433e",
+        "calibration/extension.cpp": "20a13202514c4075fa49f09bc6bc2fd93ea109b65beb432af418400cebd8cfc9",
+        "calibration/extension.json": "ed4b4768b31ef4d9222cf27f03c93ca9d619b5faf0103d099f6be4eceb6bb75d",
+        "calibration/tests/readout.cpp": "000d4e1aaf71f9dbe8847b213d7c5a840d08e814aab0e20255e3620c45c78109",
+        "extension.cpp": "7e4213f7e9a726eeb96c08903a3620f602f5fcd813a51e26b1cda5b18d73249d",
+        "extension.json": "7cd6312eacdf7bd88429dcf1a8036c475c122017e407387f00bf690dca030cc9",
+        "gesture.hpp": "5abd9e3a4284ab67793c13b813a20706a082e0b3fc0966552f2bd709b43babb2",
+        "tests/gesture.cpp": "b3c1feea43a1f84d3f1bded3876fcf423ad3e424bb171c2724ab2daeac31747f",
+        "tests/integration.cpp": "9e366fcebf7fe51cc1e8b50435ef721ed9f3e5e698981108648b5ebe8cfe0bf4"
+      }
+    },
+    {
+      "id": "autotune",
+      "source": "https://github.com/kristapskristaps/xy-machines",
+      "commit": "bac0c7903093a1c1543c2fd8aaeedafd3e38c91b",
+      "refs": {
+        "refs/tags/autotune-v0.2.2": "bac0c7903093a1c1543c2fd8aaeedafd3e38c91b"
+      },
+      "source_status": [],
+      "destination": "extensions/autotune",
+      "files": {
+        "AGENTS.md": "63e487589739da9c50917033bfdcf1a0ed832e69c6cd5cbbeb04500243811c95",
+        "CPU.md": "66366663be58e13e500a0c828f477c15ef31b3faa0c1bb1a889391fbcd237fe4",
+        "LICENSE": "afac4d20ab410b587b9dd19a83cafab2d256579d34cdc92bf1ea8b8a5a694e2a",
+        "QA.md": "50bb93252ea4097ac8616216a7e35160e1d178a59a4d7b2b412401bbdac89a62",
+        "README.md": "1c75ea54fca65b3921de361855e06657f622972fcdd7537c9ceccebb93c74da6",
+        "dynamics.hpp": "6664454e6965f561adf307d41b2f76449670ea7fb35362b3357ba0acd0423e92",
+        "extension.cpp": "771ca445b0020b3e703dd8a2ca98070a68563b4d188e411e9c2e9c9988dbb4e5",
+        "extension.json": "351d047f255d4dfb2d1e32b018f86b5a665f74e825c304526dcff4451240b8e9",
+        "tests/sound.cpp": "93dcc60390163905fa40856ec800936ab05fef47e60806f635ebeb73f33c6399",
+        "tuner.hpp": "66c0ed61e507b7aed6a1804084a0806469f1e788394bc9545818785551bddc2f"
+      }
     }
   ]
 }

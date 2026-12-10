@@ -1,0 +1,11 @@
+{
+  "id": "tiltmic",
+  "name": "Tilt microphone",
+  "description": "Hold OP-XY upright to sing into its mic from either direction. Enable Auto with Shift + M1 on the external-audio Aux track.",
+  "note": "Development version: upright-any-direction, saved Off/Auto and fades need hardware revalidation.",
+  "claims": [],
+  "actions": [
+    "monitor_input"
+  ],
+  "motion": true
+}

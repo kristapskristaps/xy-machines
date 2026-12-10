@@ -13,7 +13,11 @@ in a separate sibling checkout. No firmware or device data is included.
 - `extensions/checkpoint/`: temporary scene store, recall and recovery through
   Metronome + plus/minus/Record; see its [README](extensions/checkpoint/README.md)
   for the required checkpoint SDK and opt-in build instructions.
-- `collection.json`: all 39 machine paths. `collections/hundekraft.json` and
+- `extensions/tiltmic/` and `extensions/autotune/`: optional live input
+  extensions. They require a separate SDK checkout that supports motion
+  monitoring and live input controls. See [Tilt Mic](extensions/tiltmic/README.md)
+  and [Auto Tune](extensions/autotune/README.md).
+- `collection.json`: all 40 machine paths. `collections/hundekraft.json` and
   `collections/standalone.json` select the two groups.
   `collections/hundekraft-test.json` selects the 12 HK synths; rejected HK
   effects remain excluded from hardware test kits.

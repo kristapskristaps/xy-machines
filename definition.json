@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "afterlight",
+  "name": "Afterlight",
+  "parameters": [
+    {
+      "id": "decay",
+      "label": "Decay",
+      "default": 0.46,
+      "mapping": {
+        "kind": "exponential",
+        "minimum": 0.8,
+        "maximum": 24
+      },
+      "display": "percent"
+    },
+    {
+      "id": "air",
+      "label": "Air",
+      "default": 0.6,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "drift",
+      "label": "Drift",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "bloom",
+      "label": "Bloom",
+      "default": 0.24,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    }
+  ],
+  "presets": {
+    "init": {
+      "decay": 0.46,
+      "air": 0.6,
+      "drift": 0,
+      "bloom": 0.24
+    },
+    "ClearHall": {
+      "decay": 0.28,
+      "air": 0.75,
+      "drift": 0.12,
+      "bloom": 0.08
+    },
+    "NightSea": {
+      "decay": 0.7,
+      "air": 0.22,
+      "drift": 0.46,
+      "bloom": 0.54
+    },
+    "SlowLight": {
+      "decay": 0.87,
+      "air": 0.64,
+      "drift": 0.78,
+      "bloom": 1.0
+    }
+  },
+  "resources": {
+    "bufferBytes": 155648
+  }
+}

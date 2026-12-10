@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "sdk": "1.16",
+  "kind": "effect",
+  "description": "A wide stereo reverb with a long modulated tail and a Bloom control that shifts the return toward later reflections."
+}

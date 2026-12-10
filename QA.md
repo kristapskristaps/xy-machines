@@ -30,6 +30,12 @@ Record the SDK commit and firmware package used for each pass.
 ## Its page and controls
 
 - [ ] Sweep Decay, Air, Drift and Bloom from 0 to 100 and back. The stock page shows normalized values.
+- [ ] Press any encoder to switch to Size, Predelay, Width and Bass. Press again to return.
+      Each row retains its own settings.
+- [ ] Raise Size for a longer space. Predelay increases the gap before the reverb. Width increases
+      the difference between the wet channels, and Bass admits more of the source's low end.
+- [ ] Load a project saved with the four-control Afterlight. Verify its first row and confirm that
+      the four new controls start at zero.
 - [ ] Decay extends the tail. Air admits more high frequencies. Drift adds slow movement.
 - [ ] Play isolated notes while sweeping Bloom. At the top the wet return starts later and rises
       behind the dry attack. At the bottom the wet return arrives sooner.
@@ -71,7 +77,8 @@ Unmute it everywhere.
 
 - [ ] Play several sustained bass and chord tracks at a high send level with Decay and Air at 100.
       Step between Bloom 0 and 100. Listen for clipping, feedback buildup and clicks.
-- [ ] Stop feeding the sends at the longest Decay. The tail continues to fade without oscillation.
+- [ ] Set Decay, Size, Width and Bass to 100 on a stereo chord. Stop feeding the send and let the
+      tail fade. Check for oscillation, clipping or a sudden cutoff.
 - [ ] Replace a ringing effect with Afterlight, then feed it a single hit. The previous effect's
       audio stays silent.
 

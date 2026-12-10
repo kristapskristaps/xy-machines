@@ -16,12 +16,12 @@ struct Response {
     unsigned onset = 0;
 };
 
-Response impulse(i32 decay, i32 bloom) {
+Response impulse(i32 decay, i32 bloom, i32 size = 0, i32 predelay = 0, i32 width = 0) {
     static i32 scratch[afterlight::buffer_words];
     std::fill_n(scratch, afterlight::buffer_words, 0x72612419);
     afterlight::State state;
     afterlight::initialize(state);
-    i32 parameters[8] = {decay, 0x58000000, 0x48000000, bloom};
+    i32 parameters[8] = {decay, 0x58000000, 0x48000000, bloom, size, predelay, width};
     Response response;
     for (unsigned frame = 0; frame < 44100 * 6; frame += block_frames) {
         i32 left[block_frames] = {}, right[block_frames] = {};
@@ -54,6 +54,16 @@ int main() {
         return 1;
     }
 
+    const Response large = impulse(0x7fffffff, 0, 0x7fffffff);
+    const Response delayed = impulse(0x7fffffff, 0, 0, 0x7fffffff);
+    const Response wide = impulse(0x7fffffff, 0, 0, 0, 0x7fffffff);
+    if (large.onset < 3400 || large.onset > 3600 || large.late < long_decay.late * 1.5 ||
+        delayed.onset < 8900 || delayed.onset > 9200 ||
+        wide.stereo_difference < long_decay.stereo_difference * 3) {
+        std::puts("FAIL Afterlight Size, Predelay, or Width response");
+        return 1;
+    }
+
     static i32 scratch[afterlight::buffer_words];
     afterlight::State state;
     afterlight::initialize(state);
@@ -66,6 +76,7 @@ int main() {
             right[i] = (block & 1) ? left[i] : ~left[i];
         }
         parameters[1] = parameters[3] = (block & 16) ? 0x7fffffff : 0;
+        parameters[4] = parameters[5] = parameters[6] = parameters[7] = (block & 32) ? 0x7fffffff : 0;
         afterlight::process(state, {scratch, afterlight::buffer_words}, left, right, parameters);
     }
     afterlight::initialize(state);

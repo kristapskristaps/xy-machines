@@ -4,22 +4,31 @@ Afterlight is a large stereo reverb for the OP-XY send tracks. Stereo diffusion
 spreads the attack into a four-line feedback network. Slow, independent delay
 modulation moves the tail, and Bloom shifts the return toward later reflections.
 
-| Encoder | Effect |
-| --- | --- |
-| Decay | Extends the nominal low-frequency decay from 0.8 to 24 seconds. |
-| Air | Raises the damping filter cutoff so more high frequencies survive each pass. |
-| Drift | Adds slow pitch movement inside the tail. Set it to zero for a stationary space. |
-| Bloom | Fades from the earlier tank output into staggered, later taps. At 100 the first wet reflections arrive about 85 ms after a transient. |
+Press any encoder on the send FX page to switch between the two rows.
 
-The effect uses the stock FX page and preserves the dry signal. Set the amount
-with each source track's send. Values on the page run from 0 to 100.
+| Row | Encoder | Effect |
+| --- | --- | --- |
+| 1 | Decay | Extends the nominal low-frequency decay from 0.8 to 24 seconds at minimum Size. |
+| 1 | Air | Raises the damping filter cutoff so more high frequencies survive each pass. |
+| 1 | Drift | Adds slow pitch movement inside the tail. |
+| 1 | Bloom | Moves the wet return toward staggered, later reflections. |
+| 2 | Size | Expands the tank up to 2.25 times, extending the space and decay together. |
+| 2 | Predelay | Adds up to 170 ms before the first reflections. |
+| 2 | Width | Widens the existing stereo return, from the original spread to twice its side level. |
+| 2 | Bass | Lets more bass drive the reverb, lowering the input high-pass cutoff from about 92 to 30 Hz. |
 
-| Audition setting | Decay | Air | Drift | Bloom |
-| --- | ---: | ---: | ---: | ---: |
-| Init | 46 | 60 | 0 | 24 |
-| Clear Hall | 28 | 75 | 12 | 8 |
-| Night Sea | 70 | 22 | 46 | 54 |
-| Slow Light | 87 | 64 | 78 | 100 |
+The effect preserves the dry signal. Set the amount with each source track's
+send. The four added controls start at zero, with the original delay scale,
+predelay, stereo spread and bass voicing. The wet network runs at one quarter
+of the device sample rate, with filtered input and interpolated output.
+
+| Audition setting | Decay | Air | Drift | Bloom | Size | Predelay | Width | Bass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Init | 46 | 60 | 0 | 24 | 0 | 0 | 0 | 0 |
+| Clear Hall | 28 | 75 | 12 | 8 | 0 | 0 | 0 | 0 |
+| Night Sea | 70 | 22 | 46 | 54 | 0 | 0 | 0 | 0 |
+| Slow Light | 87 | 64 | 78 | 100 | 0 | 0 | 0 | 0 |
+| Deep Orbit | 94 | 72 | 62 | 78 | 86 | 22 | 88 | 60 |
 
 ## Audition your own file
 

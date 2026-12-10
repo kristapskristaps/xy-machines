@@ -8,16 +8,13 @@ using opxy::u32;
 using opxy::q31::add;
 using opxy::q31::multiply;
 
-constexpr u32 tank_size = 4096;
-constexpr u32 diffuser_size = 1024;
-constexpr u32 bloom_size = 8192;
-constexpr u32 channel_words = 3 * diffuser_size + bloom_size;
+constexpr unsigned wet_frames = opxy::block_frames / 4;
+constexpr i32 unity = opxy::q31::maximum;
 constexpr i32 diffusion = 1181116006; // 0.55
-constexpr i32 bass_alpha = 27917287; // About 92 Hz at 44.1 kHz.
-constexpr unsigned ages[4] = {1549, 2017, 2677, 3329};
+constexpr unsigned ages[4] = {389, 503, 669, 833};
 constexpr u32 phase_steps[4] = {21429, 30192, 17531, 37983};
 
-// Loop gains for a -60 dB decay, 0.8 to 24 seconds, evenly spaced in log time.
+// Loop gains for a -60 dB decay, 0.8 to 24 seconds at minimum Size, evenly spaced in log time.
 // Each column compensates for its own delay length.
 constexpr i32 decay[17][4] = {
     {1585667696, 1446825852, 1271433971, 1119055521},
@@ -41,45 +38,90 @@ constexpr i32 decay[17][4] = {
 
 i32 control(i32 value) { return value < 0 ? 0 : value; }
 
-i32 slew(i32 value, i32 target, i32 divisor) {
-    const i32 difference = target - value;
-    const i32 step = difference / divisor;
-    return value + (step ? step : (difference > 0) - (difference < 0));
+template <unsigned shift>
+i32 glide(i32 current, i32 target) {
+    const i32 difference = target - current;
+    const i32 step = difference / (1 << shift);
+    return current + (step ? step : (difference > 0) - (difference < 0));
 }
 
-template <u32 size>
-i32 read(const i32* line, const State& state, u32 age) {
-    return age <= state.written ? line[(state.position - age) & (size - 1)] : 0;
+// A unity-gain half-band FIR with two zero taps. Two stages remove the
+// upper bands before the tank runs at 11.025 kHz. Keep delay times in ms.
+template <unsigned frames, unsigned input_shift>
+void decimate(const i32* input, i32 (&history)[6], i32* output) {
+    i32 samples[frames + 6];
+    for (unsigned i = 0; i < 6; ++i) samples[i] = history[i];
+    for (unsigned i = 0; i < frames; ++i) samples[i + 6] = input[i] >> input_shift;
+    for (unsigned i = 0; i < frames; i += 2) {
+        const i32 inner = (samples[i + 2] >> 5) + (samples[i + 4] >> 5);
+        const i32 outer = (samples[i] >> 5) + (samples[i + 6] >> 5);
+        output[i / 2] = (samples[i + 3] >> 1) + 9 * inner - outer;
+    }
+    for (unsigned i = 0; i < 6; ++i) history[i] = samples[frames + i];
 }
 
-i32 allpass(i32* line, const State& state, u32 age, i32 input) {
-    const i32 delayed = read<diffuser_size>(line, state, age);
+template <unsigned frames, unsigned stride>
+i32 read(const i32* line, u32 position, u32 written, u32 age) {
+    return age <= written ? line[((position - age) & (frames - 1)) * stride] : 0;
+}
+
+template <unsigned frames, unsigned stride>
+i32 fractional(const i32* line, u32 position, u32 written, i32 delay) {
+    const u32 age = static_cast<u32>(delay) >> 12;
+    const i32 fraction = delay & 4095;
+    const i32 near = read<frames, stride>(line, position, written, age);
+    if (!fraction) return near;
+    const i32 far = read<frames, stride>(line, position, written, age + 1);
+    const i32 delta = (far >> 1) - (near >> 1);
+    return add(near, 2 * multiply(delta, fraction << 19));
+}
+
+i32 allpass(i32* line, u32 position, u32 written, unsigned age, i32 input) {
+    const i32 delayed = read<diffuser_frames, 2>(line, position, written, age);
     const i32 output = add(delayed, -multiply(input, diffusion));
-    line[state.position & (diffuser_size - 1)] = add(input, multiply(output, diffusion));
+    line[(position & (diffuser_frames - 1)) * 2] = add(input, multiply(output, diffusion));
     return output;
 }
 
-i32 diffuse(i32* lines, const State& state, i32 input, u32 a, u32 b, u32 c) {
-    input = allpass(lines, state, a, input);
-    input = allpass(lines + diffuser_size, state, b, input);
-    return allpass(lines + 2 * diffuser_size, state, c, input);
+i32 diffuse(i32* lines, u32 position, u32 written, i32 input, u32 a, u32 b, u32 c) {
+    input = allpass(lines, position, written, a, input);
+    input = allpass(lines + 2 * diffuser_frames, position, written, b, input);
+    return allpass(lines + 4 * diffuser_frames, position, written, c, input);
 }
 
-i32 tank_tap(const i32* line, const State& state, u32 delay) {
-    const u32 age = delay >> 12;
-    const i32 near = read<tank_size>(line, state, age);
-    const i32 far = read<tank_size>(line, state, age + 1);
-    // The difference between half-scale taps fits in a signed word.
-    const i32 delta = (far >> 1) - (near >> 1);
-    return add(near, 2 * multiply(delta, static_cast<i32>((delay & 4095) << 19)));
+i32 bloom_return(i32* line, u32 position, u32 written, i32 early, i32 bloom,
+                 unsigned a, unsigned b, unsigned c) {
+    line[(position & (return_frames - 1)) * 2] = early;
+    const i32 late = (read<return_frames, 2>(line, position, written, a) >> 3)
+                   + (read<return_frames, 2>(line, position, written, b) >> 2)
+                   + (read<return_frames, 2>(line, position, written, c) >> 1);
+    return add(multiply(early, unity - bloom), multiply(late, bloom));
 }
 
-i32 delayed_return(i32* line, const State& state, i32 early, u32 a, u32 b, u32 c) {
-    line[state.position & (bloom_size - 1)] = early;
-    const i32 late = (read<bloom_size>(line, state, a) >> 3)
-                   + (read<bloom_size>(line, state, b) >> 2)
-                   + (read<bloom_size>(line, state, c) >> 1);
-    return add(multiply(early, opxy::q31::maximum - state.bloom), multiply(late, state.bloom));
+i32 predelay(i32* line, u32 position, u32 written, i32 input, i32 time) {
+    line[(position & (return_frames - 1)) * 2] = input;
+    return time ? fractional<return_frames, 2>(line, position, written, time) : input;
+}
+
+void expand(const i32* wet, i32& previous, opxy::Channel output) {
+    for (unsigned i = 0; i < wet_frames; ++i) {
+        const i32 next = opxy::q31::shift_left(wet[i], 2);
+        const i32 quarter = (next >> 2) - (previous >> 2);
+        output[i * 4] = previous;
+        output[i * 4 + 1] = previous + quarter;
+        output[i * 4 + 2] = previous + quarter * 2;
+        output[i * 4 + 3] = next - quarter;
+        previous = next;
+    }
+}
+
+i32 delay_target(State& state, unsigned line) {
+    const u32 phase = state.phase[line] >> 16;
+    const i32 triangle = static_cast<i32>(phase < 32768 ? phase : 65535 - phase) - 16384;
+    state.phase[line] += phase_steps[line] * opxy::block_frames;
+    // At full Size, the tank takes 2.25x as long to circulate. At full
+    // Drift, the taps travel +/- four wet samples at independent rates.
+    return static_cast<i32>(ages[line]) * (4096 + state.size) + triangle * state.drift / 16384;
 }
 }
 
@@ -96,75 +138,108 @@ void process(State& state, opxy::Buffer buffer, opxy::Channel left,
         for (unsigned i = 0; i < opxy::block_frames; ++i) left[i] = right[i] = 0;
         return;
     }
-
     const u32 decay_word = static_cast<u32>(control(parameters[0]));
     const unsigned row = decay_word >> 27;
     const i32 fraction = static_cast<i32>((decay_word & 0x07ffffffu) << 4);
-    const i32 tone_target = 386547057 + multiply(control(parameters[1]), 1503238554);
-    const i32 drift_target = control(parameters[2]) >> 16;
+    const i32 loss = unity - (386547057 + multiply(control(parameters[1]), 1503238554));
+    const i32 loss_squared = multiply(loss, loss);
+    const i32 tone_target = unity - multiply(loss_squared, loss_squared);
+    const i32 drift_target = control(parameters[2]) >> 17;
     const i32 bloom_target = control(parameters[3]);
+    const i32 size_target = multiply(control(parameters[4]), 5120);
+    const i32 predelay_target = multiply(control(parameters[5]), 1874 * 4096);
+    const i32 width_target = (unity >> 1) + (control(parameters[6]) >> 1);
+    // Bass clockwise retains more low end in the signal driving the tank.
+    const i32 bass_target = 109704480 - multiply(control(parameters[7]), 73269215);
+
+    i32 delay_end[4], delay_step[4];
     for (unsigned line = 0; line < 4; ++line) {
         const i32 target = decay[row][line] + multiply(decay[row + 1][line] - decay[row][line], fraction);
-        state.feedback[line] = state.started ? slew(state.feedback[line], target, 16) : target;
+        state.feedback[line] = state.started ? glide<4>(state.feedback[line], target) : target;
     }
-    state.tone = state.started ? slew(state.tone, tone_target, 16) : tone_target;
+    state.tone = state.started ? glide<4>(state.tone, tone_target) : tone_target;
+    state.bass_alpha = state.started ? glide<4>(state.bass_alpha, bass_target) : bass_target;
+    state.size = state.started ? glide<5>(state.size, size_target) : size_target;
+    state.drift = state.started ? glide<5>(state.drift, drift_target) : drift_target;
     if (!state.started) {
-        state.drift = drift_target * 1024;
         state.bloom = bloom_target;
-        state.started = true;
+        state.width = width_target;
+        state.predelay = predelay_target;
     }
+    for (unsigned line = 0; line < 4; ++line) {
+        delay_end[line] = delay_target(state, line);
+        if (!state.started) state.delay[line] = delay_end[line];
+        delay_step[line] = (delay_end[line] - state.delay[line]) / static_cast<i32>(wet_frames);
+    }
+    state.started = true;
+
+    const i32 bloom_end = glide<5>(state.bloom, bloom_target);
+    const i32 width_end = glide<5>(state.width, width_target);
+    const i32 pre_end = glide<5>(state.predelay, predelay_target);
+    const i32 bloom_step = (bloom_end - state.bloom) / static_cast<i32>(wet_frames);
+    const i32 width_step = (width_end - state.width) / static_cast<i32>(wet_frames);
+    const i32 pre_step = (pre_end - state.predelay) / static_cast<i32>(wet_frames);
+    i32 half[opxy::block_frames / 2], wet_l[wet_frames], wet_r[wet_frames];
+    decimate<opxy::block_frames, 3>(left, state.decimator_history[0][0], half);
+    decimate<opxy::block_frames / 2, 0>(half, state.decimator_history[0][1], wet_l);
+    decimate<opxy::block_frames, 3>(right, state.decimator_history[1][0], half);
+    decimate<opxy::block_frames / 2, 0>(half, state.decimator_history[1][1], wet_r);
 
     i32* const tank = buffer.words;
-    i32* const diffuse_l = tank + 4 * tank_size;
-    i32* const diffuse_r = diffuse_l + channel_words;
-    for (unsigned i = 0; i < opxy::block_frames; ++i) {
-        state.bloom = slew(state.bloom, bloom_target, 2048);
-        state.drift = slew(state.drift, drift_target * 1024, 2048);
-
-        const i32 in_l = left[i] >> 3;
-        const i32 in_r = right[i] >> 3;
-        state.bass[0] += multiply(in_l - state.bass[0], bass_alpha);
-        state.bass[1] += multiply(in_r - state.bass[1], bass_alpha);
-        const i32 l = diffuse(diffuse_l, state, in_l - state.bass[0], 193, 421, 809);
-        const i32 r = diffuse(diffuse_r, state, in_r - state.bass[1], 263, 571, 947);
+    i32* const diffusers = tank + 4 * tank_frames;
+    i32* const predelays = diffusers + 6 * diffuser_frames;
+    i32* const returns = predelays + 2 * return_frames;
+    u32 position = state.position;
+    u32 written = state.written;
+    for (unsigned i = 0; i < wet_frames; ++i) {
+        const i32 in_l = predelay(predelays, position, written, wet_l[i], state.predelay);
+        const i32 in_r = predelay(predelays + 1, position, written, wet_r[i], state.predelay);
+        state.bass[0] += multiply(in_l - state.bass[0], state.bass_alpha);
+        state.bass[1] += multiply(in_r - state.bass[1], state.bass_alpha);
+        const i32 l = diffuse(diffusers, position, written, in_l - state.bass[0], 47, 103, 199);
+        const i32 r = diffuse(diffusers + 1, position, written, in_r - state.bass[1], 67, 143, 239);
 
         i32 tap[4];
         i32 filtered[4];
         for (unsigned line = 0; line < 4; ++line) {
-            const u32 phase = state.phase[line] >> 16;
-            const i32 triangle = static_cast<i32>(phase < 32768 ? phase : 65535 - phase) - 16384;
-            // Independent, slow delay modulation with a depth of up to 16 samples.
-            const i32 offset = triangle * (state.drift >> 19) / 16;
-            const u32 delay = static_cast<u32>(static_cast<i32>(ages[line] << 12) + offset);
-            state.phase[line] += phase_steps[line];
-            tap[line] = tank_tap(tank + tank_size * line, state, delay);
-            const i32 half_delta = (tap[line] >> 1) - (state.damper[line] >> 1);
-            state.damper[line] = add(state.damper[line], 2 * multiply(half_delta, state.tone));
+            tap[line] = fractional<tank_frames, 4>(tank + line, position, written, state.delay[line]);
+            state.delay[line] += delay_step[line];
+            const i32 delta = (tap[line] >> 1) - (state.damper[line] >> 1);
+            state.damper[line] = add(state.damper[line], 2 * multiply(delta, state.tone));
             filtered[line] = multiply(state.damper[line], state.feedback[line]) >> 1;
         }
 
-        // Orthogonal Hadamard feedback (each entry +/- 1/2), with stereo
-        // injection and output projections on independent tank directions.
+        // Orthogonal Hadamard feedback (each entry +/- 1/2). Store all
+        // four current writes together to improve spatial locality.
         const i32 sum_a = add(filtered[0], filtered[1]);
         const i32 diff_a = filtered[0] - filtered[1];
         const i32 sum_b = add(filtered[2], filtered[3]);
         const i32 diff_b = filtered[2] - filtered[3];
-        const u32 position = state.position & (tank_size - 1);
-        tank[position] = add(add(sum_a, sum_b), l >> 1);
-        tank[tank_size + position] = add(add(diff_a, diff_b), r >> 1);
-        tank[2 * tank_size + position] = add(add(sum_a, -sum_b), -(l >> 1));
-        tank[3 * tank_size + position] = add(add(diff_a, -diff_b), -(r >> 1));
+        i32* const write = tank + 4 * (position & (tank_frames - 1));
+        write[0] = add(add(sum_a, sum_b), l >> 1);
+        write[1] = add(add(diff_a, diff_b), r >> 1);
+        write[2] = add(add(sum_a, -sum_b), -(l >> 1));
+        write[3] = add(add(diff_a, -diff_b), -(r >> 1));
 
         const i32 mid = add((tap[0] >> 1) - (tap[3] >> 1), (tap[1] >> 1) - (tap[2] >> 1));
         const i32 side = add((tap[0] >> 1) - (tap[1] >> 1), (tap[2] >> 1) - (tap[3] >> 1));
-        const i32 early_l = add(mid, side >> 1);
-        const i32 early_r = add(mid, -(side >> 1));
-        left[i] = opxy::q31::shift_left(delayed_return(diffuse_l + 3 * diffuser_size, state,
-                                                      early_l, 2143, 4337, 7013), 2);
-        right[i] = opxy::q31::shift_left(delayed_return(diffuse_r + 3 * diffuser_size, state,
-                                                       early_r, 2503, 4637, 7411), 2);
-        ++state.position;
-        if (state.written < bloom_size) ++state.written;
+        const i32 spread = multiply(side, state.width);
+        wet_l[i] = bloom_return(returns, position, written, add(mid, spread), state.bloom, 535, 1087, 1753);
+        wet_r[i] = bloom_return(returns + 1, position, written, add(mid, -spread), state.bloom, 631, 1159, 1853);
+        state.bloom += bloom_step;
+        state.width += width_step;
+        state.predelay += pre_step;
+        ++position;
+        if (written < return_frames) ++written;
     }
+
+    for (unsigned line = 0; line < 4; ++line) state.delay[line] = delay_end[line];
+    state.bloom = bloom_end;
+    state.width = width_end;
+    state.predelay = pre_end;
+    state.position = position;
+    state.written = written;
+    expand(wet_l, state.previous_wet[0], left);
+    expand(wet_r, state.previous_wet[1], right);
 }
 }

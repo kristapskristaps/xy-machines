@@ -5,9 +5,9 @@
 #include <cstdlib>
 
 int main(int argc, char** argv) {
-    if (argc != 5) return 2;
+    if (argc != 9) return 2;
     opxy::i32 parameters[8] = {};
-    for (unsigned i = 0; i < 4; ++i) {
+    for (unsigned i = 0; i < 8; ++i) {
         char* end = nullptr;
         errno = 0;
         const long value = std::strtol(argv[i + 1], &end, 10);

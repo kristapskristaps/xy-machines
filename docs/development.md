@@ -67,12 +67,9 @@ starting a server; `--port` chooses another localhost port without stopping
 another app. The launcher verifies the cached HTML hash and the pinned SDK's
 runtime signature before serving it.
 
-The SDK pin includes the pending upstream builder changes in
-[PR 279](https://github.com/etcetc000/open-xy/pull/279): Expert mode, automatic machine and
-extension selection saving, explanations for a disabled Build button, and the
-independent catalog-check correction from PR 277. Native DSP and platform
-sources are unchanged. Setup fetches the exact pinned commit from the official
-SDK repository; existing SDK checkouts are never reset.
+The collection pins Open-XY v0.0.7. It supplies SDK 1.16 for Afterlight and
+the browser builder for the rest of the collection. Setup fetches the exact
+pinned commit and leaves existing SDK checkouts in place.
 
 Choices survive refreshes in the same browser at the same address. The OS file
 must be chosen again. Audition links (`#preview/machines` or
@@ -124,6 +121,8 @@ Effects use the same test/build commands plus existing auditions:
 
 - Hundekraft: see `machines/hundekraft/README.md` for its live stereo effect
   workbench, A/B, test phrases and local audio files.
+- Afterlight: run `python machines/afterlight/tools/audition.py input.wav --sdk ../xy-machines-sdk --out /external/afterlight-listens`
+  to render dry and treated WAVs with the machine's DSP.
 - Halo: `machines/halo/tools/audition.py` builds/serves its live workbench.
 - X0X: see `machines/x0x/README.md` for the 24-pad drum audition, seven kits and independent pad controls.
 - Rebound: `machines/rebound/tools/audition.cpp` renders clean ping-pong and

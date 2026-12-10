@@ -42,6 +42,9 @@
     },
     {
       "path": "../machines/gentape"
+    },
+    {
+      "path": "../machines/afterlight"
     }
   ]
 }

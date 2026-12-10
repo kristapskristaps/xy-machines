@@ -37,5 +37,6 @@
   "hktape": "A tape-style delay with darkening repeats and flutter. Adjust age, timing and feedback for worn, moving echoes.",
   "hkwarble": "A pitch modulation effect with adjustable rate, depth and tone. Add gentle movement or a more pronounced wobble.",
   "hkwasher": "A swirling modulation effect. Change speed, depth and foam to move from subtle motion to a more turbulent wash.",
-  "gentape": "Stereo tape color, from gentle cassette drift to worn VHS: independent wow and flutter, smooth saturation, four recorder voices and unpredictable tape failures."
+  "gentape": "Stereo tape color, from gentle cassette drift to worn VHS: independent wow and flutter, smooth saturation, four recorder voices and unpredictable tape failures.",
+  "afterlight": "A wide stereo reverb with a long, drifting tail. Shape its bloom, size, predelay, width and bass."
 }

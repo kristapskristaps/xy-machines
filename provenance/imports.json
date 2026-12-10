@@ -1195,6 +1195,32 @@
         "tools/render_examples.py": "4a93a32edd04675b4fddf8c85203a5a733f7da28886de9ab6ec38ada4766f379",
         "tools/render_revision.py": "e0e0fc9a06356cffbde48bf292d77aa63abe4d3c84bd3d6876bd42e48993b40a"
       }
+    },
+    {
+      "id": "afterlight",
+      "source": "https://github.com/kristapskristaps/afterlight",
+      "commit": "30f798ed0cdf547104ed5389346f5ba94b487eba",
+      "refs": {
+        "refs/heads/main": "30f798ed0cdf547104ed5389346f5ba94b487eba",
+        "refs/tags/v1.0.0": "30f798ed0cdf547104ed5389346f5ba94b487eba"
+      },
+      "source_status": [],
+      "destination": "machines/afterlight",
+      "files": {
+        ".github/workflows/machine.yml": "cda4bc6ef0a1da9dbc49d223d68ae0318e51932a7c1070447fdeb733c3e9ee00",
+        ".gitignore": "63c2cad6f95a7c734fe5072293998a93412fdf36aa6f18ac96ffc278531dbea9",
+        "AGENTS.md": "179e9236f58095e79736f5421ae4f1104f5c541c89f3f480b246033a9313fe07",
+        "LICENSE": "afac4d20ab410b587b9dd19a83cafab2d256579d34cdc92bf1ea8b8a5a694e2a",
+        "QA.md": "ad685498e4331f56ae41ac23f61491f83ce4ed6dbb33a4fbe9f5664093001b6a",
+        "README.md": "98f2cb426283d66af77e8c3ab8745415ef2c68e7fd87747395a871fce76644f0",
+        "core.h": "293c22ea8d7a6ad733e3c256bcbfd73b979d41d832e0c29a1381148aa5c97906",
+        "definition.json": "21943a35cb0f11b740dc19733894634abc9d8759a7ea7383470b50df7e6d6a69",
+        "fx.cpp": "cf9f9e656e4989ec19c2b50362a353d8eaa8cf8d3e651713e084109b7b7d58a4",
+        "machine.json": "edd16daecc6b96cb9420be1831a5d92a542a612d12bacce7e0c7751cd8ea671f",
+        "tests/sound.cpp": "fb4cd0a4240c090725f0f9aedf5dd1112aa37142692c19878e2c86abc46aa53f",
+        "tools/audition.py": "06813bf9c9137111de5b1afb339aa8dccf7e1a9c58bceadb2a4a297120029b2b",
+        "tools/render.cpp": "ea8f988b31cece29375522fc9f5a3a9498e65ab20e41b3446035353c448514ac"
+      }
     }
   ]
 }

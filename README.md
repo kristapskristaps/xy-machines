@@ -7,7 +7,7 @@ in a separate sibling checkout. No firmware or device data is included.
 ## Layout
 
 - `machines/<id>/`: Vader, Halo, Acidline,
-  Rebound, Mando, Bitflip, Lustre, Gen Tape, X0X, and the five standalone Weave models.
+  Rebound, Mando, Bitflip, Lustre, Gen Tape, Afterlight, X0X, and the five standalone Weave models.
 - `machines/hundekraft/`: all 25 Hundekraft ports, retaining their collection
   scripts, audition sources, original attribution and per-machine folders.
 - `extensions/checkpoint/`: temporary scene store, recall and recovery through
@@ -78,7 +78,7 @@ contact a device. Existing machines' DSP and artwork are unchanged by these tool
 
 Use Python 3.12, Node 22.12+, NumPy 2.3.5 and Clang with wasm32 support.
 The SDK is pinned by `SDK_REPOSITORY` and `SDK_REVISION` to official
-`etcetc000/open-xy` main commit `71566d29f0087c793f392e9c09768ae3c866a379`.
+`etcetc000/open-xy` main commit `28dd1a2e36599108c5eecf1a03f3b28601e50b39` (v0.0.7).
 X0X uses its public drum API with ordinary Style edits, selected-pad activity
 animation and a builder-compatible init preset. Its seven full kit presets
 are retained in `preset-packs/x0x/` separately. No custom SDK PR is required.
@@ -191,3 +191,4 @@ and documentation; it does not replace the licences of the machines.
 | x0x | X0X | drum | [machines/x0x](machines/x0x/README.md) |
 | lustre | Lustre | effect | [machines/lustre](machines/lustre/README.md) |
 | gentape | Gen Tape | effect | [machines/gentape](machines/gentape/README.md) |
+| afterlight | Afterlight | effect | [machines/afterlight](machines/afterlight/README.md) |

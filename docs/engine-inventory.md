@@ -1,6 +1,6 @@
 # Engine inventory
 
-The collection has 39 source engines, including 21 synths, 17 effects and 1 drum machine. This is source availability, not a release list or a promise that all engines fit together. The combined Weave engine is retired; its source remains in Git history. HK effects remain excluded from the default builder/test selection.
+The collection has 40 source engines, including 21 synths, 18 effects and 1 drum machine. This is source availability, not a release list or a promise that all engines fit together. The combined Weave engine is retired; its source remains in Git history. HK effects remain excluded from the default builder/test selection.
 
 ## Synths
 
@@ -38,6 +38,7 @@ The collection has 39 source engines, including 21 synths, 17 effects and 1 drum
 
 | Name | ID | Source |
 | --- | --- | --- |
+| Afterlight | `afterlight` | [machines/afterlight](../machines/afterlight/README.md) |
 | Gen Tape | `gentape` | [machines/gentape](../machines/gentape/README.md) |
 | HK Clouds | `hkclouds` | [machines/hundekraft/hkclouds](../machines/hundekraft/hkclouds/README.md) |
 | HK Crush | `hkcrush` | [machines/hundekraft/hkcrush](../machines/hundekraft/hkcrush/README.md) |

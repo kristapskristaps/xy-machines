@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "genpress",
+  "name": "Gen Press",
+  "parameters": [
+    {
+      "id": "wow",
+      "label": "Wow",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "wear",
+      "label": "Wear",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "model",
+      "label": "Model",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "clean",
+          "vinyl",
+          "cass",
+          "dub"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "squeeze",
+      "label": "Squeeze",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "noise",
+      "label": "Noise",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "dry",
+      "label": "Dry",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "bufferBytes": 16416,
+    "display": {
+      "stateBytes": 28,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 95,
+      "texts": 16,
+      "palette": 1,
+      "outputLevels": 1
+    }
+  },
+  "press": "page"
+}

@@ -116,6 +116,9 @@
       "path": "machines/lustre"
     },
     {
+      "path": "machines/genpress"
+    },
+    {
       "path": "machines/gentape"
     },
     {

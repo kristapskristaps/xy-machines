@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "sdk": "1.27",
+  "kind": "effect",
+  "description": "Gen Tape variation with worn vinyl, cassette and dubbed tape, stereo-linked compression, pitch drift, dust and hiss.",
+  "dryParameter": "dry"
+}

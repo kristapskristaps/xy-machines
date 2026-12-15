@@ -12,7 +12,7 @@ Report a failure with the section, the line and what you saw. A photo of the scr
 - Confirm page one shows Wow, Flutter, Drive and Wear. Check Model, Squeeze, Noise and Dry on page two.
 - Try each recipe in README.md on full drums, sustained chords and a short vocal. Listen for edge clicks on automation and transport resets.
 - In vinyl mode, check the repeating pitch drift, linked gain reduction on kick hits and random surface ticks. Check the cassette modes for hiss that follows the music and a darker Dub.
-- Compare quiet and loud sends. At 65% Noise listen for occasional rounded pops on Vinyl, then switch to Cass and confirm only soft hiss remains. At maximum Noise with a silent input after four seconds, check for silence after the delay drains. Dry at 100% should remove noise and all wet sound.
+- Compare quiet and loud sends. At 60% Noise listen for distinct, rounded pops between drum hits on Vinyl without a rise in steady hiss. Compare 0%, 30% and 100%, then switch to Cass and confirm only soft hiss remains. At maximum Noise with a silent input after four seconds, check for silence after the delay drains. Dry at 100% should remove noise and all wet sound.
 - Confirm Gen Tape remains separately selectable when both are included. Record the SDK and machine commits, firmware hash, device CPU average and peak.
 
 ## Setup

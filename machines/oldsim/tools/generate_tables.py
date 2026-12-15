@@ -1,4 +1,4 @@
-"""Generate the Q27 tanh curve and four recorder profiles, without dependencies."""
+"""Generate the Q27 tanh curve, playback profiles and vinyl impulse."""
 
 from pathlib import Path
 import math
@@ -64,6 +64,21 @@ def main():
             round(gain * (1 << 27)),
         ]
         lines.append("    {" + ", ".join(map(str, row)) + "},")
+    # A rounded pressure wave with a weaker returning lobe. Differentiate
+    # a smooth displacement so both ends are at rest and the sum is zero.
+    def displacement(i):
+        t = i / 192
+        body = t**3 * (1 - t)**10
+        # A small contact vibration above the body of the pop.
+        return body * (1 + 0.065 * math.sin(2 * math.pi * 6.5 * t))
+
+    pulse = [displacement(i + 1) - displacement(i) for i in range(192)]
+    values = [round(x / max(pulse) * ((1 << 31) - 1)) for x in pulse]
+    lines += ["};", "const opxy::i32 needle[192] = {"]
+    lines += [
+        "    " + ", ".join(map(str, values[i : i + 8])) + ","
+        for i in range(0, len(values), 8)
+    ]
     lines += ["};", "}"]
     (MACHINE / "tables.h").write_text("\n".join(lines) + "\n")
 

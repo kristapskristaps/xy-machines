@@ -15,9 +15,9 @@ struct State {
     opxy::i32 event_scale;
     opxy::u32 platter, dust_seed;
     opxy::i32 grit, envelope, reference, surface, tape_lp, vinyl;
-    opxy::i32 dust[2], pop[2], groove[2], rumble[2], tape_air[2], tape_base[2];
-    opxy::i32 fleck[2], air_tone;
-    opxy::u32 fleck_frame;
+    opxy::i32 groove[2], rumble[2], tape_air[2], tape_base[2];
+    opxy::i32 fleck[2], air_tone, recent_peak;
+    opxy::u32 fleck_frame, cursor, stride;
     bool heavy;
 };
 void initialize(State &state);

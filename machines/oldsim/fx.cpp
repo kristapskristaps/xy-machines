@@ -173,10 +173,6 @@ inline i32 overload(i32 x) {
     return 3 * limited - 4 * mul(limited, mul(scaled, scaled));
 }
 
-// Two-pole recorder voicing: one bandwidth pole, one low-band shelf/cut.
-// The retained low-band gain is stored at half scale so every coefficient stays
-// positive and model changes interpolate safely. Gain and Dry are folded into
-// the block-rate gate target, avoiding another multiply per audio sample.
 // One shared event per block at most. Most are small grains. The slower
 // pressure pulse is rarer, with a different decay and a slightly off-centre image.
 void surface_event(State &s, i32 noise, i32 wear) {
@@ -186,26 +182,57 @@ void surface_event(State &s, i32 noise, i32 wear) {
     r ^= r << 5;
     s.dust_seed = r;
     s.fleck_frame = 64;
-    if (!s.vinyl || !noise) {
-        s.dust[0] = s.dust[1] = s.pop[0] = s.pop[1] = 0;
-        return;
-    }
+    if (!s.vinyl || !noise || s.stride) return;
     const u32 chance = 16 + (static_cast<u32>(noise) >> 25) + (static_cast<u32>(wear) >> 26);
     // A rougher patch passes under the stylus once per revolution.
     // It changes the chance of ticks without repeating a fixed click.
     const u32 density = (s.platter >> 29) == 3 ? 3 * chance : chance;
     if ((r >> 20) >= density) return;
     s.fleck_frame = r & 63;
-    s.heavy = (r >> 20) < 3;
+    s.heavy = (r >> 20) < 5;
     const i32 size = static_cast<i32>((r >> 8) & 4095);
-    const i32 level = s.heavy ? 48000000 + size * 10500 : 12000000 + (size * size) * 5;
+    const i32 level = s.heavy ? 95000000 + size * 9000 : 24000000 + (size * size) * 5;
     const i32 pulse = r & 64 ? level : -level;
     const u32 near = (r >> 7) & 1;
     s.fleck[near] = pulse;
     s.fleck[1 - near] = pulse - pulse / 8;
 }
 
-inline i32 surface_sample(State &s, u32 ch, u32 i, i32 white) {
+// Keep the continuous surface quiet. Short grains follow recent music
+// peaks instead of the much smaller hiss gain. Only process active grains.
+void crackle(State &s, i32 *left, i32 *right, i32 peak, i32 wet) {
+    const i32 tail = s.recent_peak < 256 ? 0 : s.recent_peak - (s.recent_peak >> 8);
+    s.recent_peak = peak > tail ? peak : tail;
+    if (!s.vinyl || !s.controls[6] || !wet) {
+        s.stride = 0;
+        return;
+    }
+    u32 start = 0;
+    if (s.fleck_frame < 64) {
+        start = s.fleck_frame;
+        s.cursor = 0;
+        s.stride = s.heavy ? 1 : 2 + ((s.dust_seed >> 9) & 3);
+    }
+    if (!s.stride) return;
+    const i32 control = s.controls[6];
+    // Linear ride from zero, capped near 9% of the recent music peak.
+    const i32 amount = control - control / 4;
+    const i32 level = mul(mul(mul(s.recent_peak, amount), wet), s.vinyl);
+    const i32 l = mul(s.fleck[0] * 16, level * 2);
+    const i32 r = mul(s.fleck[1] * 16, level * 2);
+    for (u32 i = start; i < 64; ++i) {
+        const i32 pulse = needle[s.cursor];
+        left[i] = opxy::q31::add(left[i], mul(pulse, l));
+        right[i] = opxy::q31::add(right[i], mul(pulse, r));
+        s.cursor += s.stride;
+        if (s.cursor >= 192) {
+            s.stride = 0;
+            break;
+        }
+    }
+}
+
+inline i32 surface_sample(State &s, u32 ch, i32 white) {
     // Limit both extremes of tape hiss. Age gently darkens the noise
     // alongside the recording. No isolated impulse generator on tape.
     i32 air = 0;
@@ -215,20 +242,16 @@ inline i32 surface_sample(State &s, u32 ch, u32 i, i32 white) {
         air = s.tape_air[ch] - s.tape_base[ch];
     }
     if (!s.vinyl) return air;
-    i32 &tick = s.dust[ch], &pop = s.pop[ch];
-    tick -= tick / 4;
-    pop -= pop / 32;
-    if (i == s.fleck_frame) {
-        if (s.heavy) pop = s.fleck[ch];
-        else tick = s.fleck[ch];
-    }
-    // Smooth the leading edge and remove the long DC tail after each pop.
-    s.groove[ch] += (white / 6 + tick + pop - s.groove[ch]) >> 2;
+    s.groove[ch] += (white / 6 - s.groove[ch]) >> 2;
     s.rumble[ch] += (s.groove[ch] - s.rumble[ch]) >> 5;
     const i32 groove = s.groove[ch] - s.rumble[ch];
     return s.vinyl == full ? groove : blend(air, groove, s.vinyl);
 }
 
+// Two-pole recorder voicing: one bandwidth pole, one low-band shelf/cut.
+// The retained low-band gain is stored at half scale so every coefficient stays
+// positive and model changes interpolate safely. Gain and Dry are folded into
+// the block-rate gate target, avoiding another multiply per audio sample.
 template <unsigned noise_mode>
 __attribute__((noinline)) void color_block(i32 *out, State &s, u32 ch, i32 hp, i32 lp,
                                            i32 bass_gain, i32 gate_step, i32 hiss_step) {
@@ -253,7 +276,7 @@ __attribute__((noinline)) void color_block(i32 *out, State &s, u32 ch, i32 hp, i
         i32 value = mul(body, gate) * 4;
         if (noise_mode == 1 || (noise_mode == 2 && hiss)) {
             const i32 white = noise_audio(seed);
-            const i32 texture = surface_sample(s, ch, i, white);
+            const i32 texture = surface_sample(s, ch, white);
             value += mul(texture, hiss * 16);
         }
         out[i] = output(value);
@@ -493,6 +516,7 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
         else
             color_block<0>(out, s, ch, hp, lp, bump, step_gate[ch], 0);
     }
+    crackle(s, left, right, peak, wet);
     s.write = (s.write + 64) & (line_frames - 1);
     s.written = s.written + 64 < line_frames ? s.written + 64 : line_frames;
     s.drive = drive;

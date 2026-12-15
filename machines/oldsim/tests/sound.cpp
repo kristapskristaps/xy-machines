@@ -204,10 +204,45 @@ int main() {
             const double ratio = std::sqrt(bed / clean);
             std::printf("model %.3f level %.4f texture %.1f dB\n", model, level, 20*std::log10(ratio));
             require(ratio > .00025 && ratio < .006, "texture follows the send");
-            require(loudest < control(level)*.04, "soft dust peaks");
+            if (model == .375)
+                require(loudest > control(level)*.035 && loudest < control(level)*.10,
+                        "vinyl transients audible but limited at full Noise");
+            else
+                require(loudest < control(level)*.04, "no record pops on tape");
             for (unsigned b = 0; b < 2400; ++b) { textured.zero(); textured.run(); }
             for (int x : textured.left) require(std::abs(x) < 128, "surface fades on silence");
         }
+    }
+    // Detect sparse audible peaks at the normal listening setting without
+    // accepting a louder steady bed as a substitute for crackle.
+    for (double level : {.0005, .15}) {
+        Fixture vinyl, base;
+        vinyl.p[4] = base.p[4] = control(.375);
+        vinyl.p[6] = control(.60);
+        int events = 0, cooldown = 0;
+        double floor = 0, high = 0;
+        unsigned n = 0;
+        for (unsigned b = 0; b < 6000; ++b) {
+            for (unsigned i = 0; i < 64; ++i) {
+                const int x = control(level * std::sin((64*b+i)*440*2*pi/44100));
+                base.left[i] = base.right[i] = vinyl.left[i] = vinyl.right[i] = x;
+            }
+            vinyl.run(); base.run();
+            if (b < 500) continue;
+            for (unsigned i = 0; i < 64; ++i) {
+                const double x = std::fabs(vinyl.left[i] - double(base.left[i])) / control(level);
+                high = std::max(high, x);
+                if (x > .009 && !cooldown) { ++events; cooldown = 256; }
+                if (cooldown) --cooldown;
+                if (vinyl.state.fleck_frame == 64 && !vinyl.state.stride && !cooldown) {
+                    floor += x*x;
+                    ++n;
+                }
+            }
+        }
+        require(events > 15 && events < 110, "vinyl grain count at 60 percent");
+        require(high > .025 && high < .06, "vinyl pop level at 60 percent");
+        require(n > 300000 && std::sqrt(floor/n) < .0005, "quiet continuous surface");
     }
     // Check deterministic event statistics over 24 seconds of groove.
     oldsim::State surface;

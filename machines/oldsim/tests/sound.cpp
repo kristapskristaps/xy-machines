@@ -181,34 +181,34 @@ int main() {
         for (int x : noise_dry.left)
             require(x == 0, "Dry 100 leaves hiss in the return");
     }
-    Fixture needle, deck;
-    needle.p[4] = control(.375);
-    deck.p[4] = control(.625);
-    needle.p[6] = deck.p[6] = control(1);
-    int flecks = 0, hiss = 0, previous = 0, cooldown = 0;
-    double energy = 0;
-    for (unsigned b = 0; b < 2400; ++b) {
-        needle.zero(); deck.zero();
-        needle.run(); deck.run();
-        if (b < 160) continue;
-        for (unsigned i = 0; i < 64; ++i) {
-            const int sample = needle.left[i];
-            require(std::abs(sample) < 8000000, "surface noise peak");
-            require(std::abs(sample - previous) < 3600000, "sharp needle edge");
-            previous = sample;
-            energy += static_cast<double>(sample) * sample;
-            if (cooldown) --cooldown;
-            if (!cooldown && std::abs(sample) > 3700000) {
-                ++flecks;
-                cooldown = 128;
+    for (double model : {.375, .625}) {
+        for (double level : {.0005, .004, .03, .25}) {
+            Fixture music, textured;
+            music.p[4] = textured.p[4] = control(model);
+            textured.p[6] = control(1);
+            double clean = 0, bed = 0, loudest = 0;
+            for (unsigned b = 0; b < 2400; ++b) {
+                for (unsigned i = 0; i < 64; ++i) {
+                    const int x = control(level * std::sin((64*b+i)*440*2*pi/44100));
+                    music.left[i] = textured.left[i] = music.right[i] = textured.right[i] = x;
+                }
+                music.run(); textured.run();
+                if (b < 200) continue;
+                for (unsigned i = 0; i < 64; ++i) {
+                    const double x = music.left[i], diff = textured.left[i] - x;
+                    clean += x*x;
+                    bed += diff*diff;
+                    loudest = std::max(loudest, std::fabs(diff));
+                }
             }
-            hiss += std::abs(deck.left[i]) > 1000000;
-            require(std::abs(deck.left[i]) < 8000000, "dust on the cassette path");
+            const double ratio = std::sqrt(bed / clean);
+            std::printf("model %.3f level %.4f texture %.1f dB\n", model, level, 20*std::log10(ratio));
+            require(ratio > .00025 && ratio < .006, "texture follows the send");
+            require(loudest < control(level)*.04, "soft dust peaks");
+            for (unsigned b = 0; b < 2400; ++b) { textured.zero(); textured.run(); }
+            for (int x : textured.left) require(std::abs(x) < 128, "surface fades on silence");
         }
     }
-    const double bed = std::sqrt(energy / (2240 * 64));
-    require(bed > 600000 && bed < 1100000, "vinyl surface bed at maximum");
-    require(flecks >= 2 && flecks < 30 && hiss > 60000, "sparse vinyl dust and cassette hiss");
     Fixture pump;
     pump.p[5] = control(1);
     for (unsigned b=0; b<500; ++b) {

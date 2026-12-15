@@ -11,8 +11,8 @@ Report a failure with the section, the line and what you saw. A photo of the scr
 
 - Confirm page one shows Wow, Flutter, Drive and Wear. Check Model, Squeeze, Noise and Dry on page two.
 - Try each recipe in README.md on full drums, sustained chords and a short vocal. Listen for edge clicks on automation and transport resets.
-- In vinyl mode, check the repeating pitch drift, linked gain reduction on kick hits and random surface ticks. Check the cassette modes for continuous hiss and a darker Dub.
-- At Noise zero with a silent input, check for silence after the delay drains. Dry at 100% should remove noise and all wet sound.
+- In vinyl mode, check the repeating pitch drift, linked gain reduction on kick hits and random surface ticks. Check the cassette modes for hiss that follows the music and a darker Dub.
+- At maximum Noise with a silent input after four seconds, check for silence after the delay drains. Dry at 100% should remove noise and all wet sound.
 - Confirm Gen Tape remains separately selectable when both are included. Record the SDK and machine commits, firmware hash, device CPU average and peak.
 
 ## Setup
@@ -116,4 +116,4 @@ behaviour that looks like a bug but isn't.
 
 - Check both send slots and both pages with the Vinyl, Cass, Dub and Clean models. Verify all captions, including Squeeze, and check for clipped graphics.
 - Check Drive and the needle, Squeeze bars, Wear scratches, Noise dust and Dry slider. Confirm that the platter or reels respond to the stereo output, settle at silence and respect reduced motion.
-- Verify that returning to an existing project keeps the assigned effect number and other effects' assignments intact.
+- Verify that returning to an existing project keeps effect 28 and other effects' assignments intact on the local Favs layout.

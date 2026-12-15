@@ -17,7 +17,7 @@ Vinyl and cassette progressively soften the top end as Drive rises. Above 50%, D
 All numeric controls are percentages. These are starting settings to dial in manually.
 
 - **Clean** starts flat with a 512-frame delay. **Vinyl** adds a bass shelf, rounded 33⅓ RPM drift with Wow and sparse stereo-linked dust with Noise. **Cass** combines brighter hiss with random transport motion. **Dub** darkens the recording and adds differential movement.
-- **Squeeze** uses both input peaks together ahead of the delay to shape transients and bring up quieter sounds. **Drive** warms the body of the sound. **Wear** controls dropouts and pitch snags. Noise can sound with no input. Set it to zero for silence.
+- **Squeeze** uses both input peaks together ahead of the delay to shape transients and bring up quieter sounds. **Drive** warms the body of the sound. **Wear** controls dropouts and pitch snags. Noise follows a stereo average of the send and fades out in rests. The adapter raises the input by eight bits and scales it back on return. Reduce summed send levels if loud sources clip.
 
 ## Development
 

@@ -285,10 +285,12 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     // Detect a common peak before the delay, keeping stereo transients centered.
     // 512 frames of transport give the detector time to catch a kick.
     i32 peak = 0;
-    if (squeeze) {
+    i32 mean = 0;
+    if (squeeze || s.controls[6]) {
         for (u32 i = 0; i < 64; ++i) {
             const i32 l = left[i] >> 4, r = right[i] >> 4;
             const i32 a = l < 0 ? -l : l, b = r < 0 ? -r : r;
+            mean += (a + b) >> 7;
             if (a > peak) peak = a;
             if (b > peak) peak = b;
         }
@@ -299,7 +301,7 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     s.grit = coefficient(s.grit, model ? mul(push, half + squeeze / 2) : 0);
     const i32 base_release = model == 1 ? 16500000 : model == 3 ? 32000000 : 23000000;
     const i32 release = base_release + mul(mul(s.grit, squeeze), 33000000);
-    s.envelope = blend(s.envelope, peak, peak > s.envelope ? 640000000 : release);
+    s.envelope = blend(s.envelope, squeeze ? peak : 0, peak > s.envelope ? 640000000 : release);
     // 1.48x makeup at low levels, decreasing smoothly above the knee.
     const u32 over = s.envelope > one / 12 ? (s.envelope - one / 12) >> 12 : 0;
     // Q27 gain, rescaled to retain sub-dB resolution without wide division.
@@ -383,7 +385,14 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
         step_gate[ch] = (target_gate[ch] - s.gate[ch]) / 64;
     }
     const i32 drive_step = (drive - s.drive) / 64, makeup_step = (makeup - s.makeup) / 64;
-    const i32 amount_step = (sat - s.amount) / 64, hiss = mul(mul(noise, 480000), wet);
+    // A linked 45 ms rise and 230 ms release keep texture behind the
+    // music even on a very quiet send. Use the mean, not a single drum peak.
+    s.surface = blend(s.surface, mean, mean > s.surface ? 68000000 : 13500000);
+    if (!mean && s.surface < 256) s.surface = 0;
+    // The groove filter attenuates vinyl more than the tape high-pass.
+    const i32 ceiling = blend(s.surface >> 7, s.surface >> 5, s.vinyl);
+    const i32 depth = ceiling < 480000 ? ceiling : 480000;
+    const i32 amount_step = (sat - s.amount) / 64, hiss = mul(mul(noise, depth), wet);
     s.dust_seed = s.dust_seed * 1664525u + 1013904223u;
     const i32 hiss_step = (hiss - s.hiss) / 64;
     if (!sat && !s.amount) {

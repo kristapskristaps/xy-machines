@@ -99,6 +99,7 @@
   "presets": {},
   "resources": {
     "bufferBytes": 16416,
+    "busShift": 8,
     "display": {
       "stateBytes": 28,
       "stateAlignment": 4,

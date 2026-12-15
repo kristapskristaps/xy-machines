@@ -1,7 +1,7 @@
 #pragma once
 #include <opxy/effect.hpp>
 
-namespace genpress {
+namespace oldsim {
 // 1500-frame maximum delay + two cubic taps + 64-frame writer lead fits here.
 const opxy::u32 line_frames = 2048;
 const opxy::u32 line_words = line_frames + 4;
@@ -19,4 +19,4 @@ struct State {
 void initialize(State &state);
 void process(State &state, opxy::Buffer buffer, opxy::Channel left, opxy::Channel right,
              opxy::Parameters parameters);
-} // namespace genpress
+} // namespace oldsim

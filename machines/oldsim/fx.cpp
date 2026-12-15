@@ -2,7 +2,7 @@
 #include "tables.h"
 #include <opxy/q31.hpp>
 
-namespace genpress {
+namespace oldsim {
 namespace {
 using opxy::i32;
 using opxy::u32;
@@ -429,4 +429,4 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     // The source mixer supplies Dry. The wet return fades by (1-Dry), making
     // the complete send a level-balanced crossfade rather than an additive mix.
 }
-} // namespace genpress
+} // namespace oldsim

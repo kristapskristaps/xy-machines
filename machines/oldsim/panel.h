@@ -1,5 +1,5 @@
 #pragma once
-namespace genpress {
+namespace oldsim {
 struct Part { short x,y,kind; };
 constexpr Part parts[] = {
     {168, 131, 1},

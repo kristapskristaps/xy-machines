@@ -1,7 +1,7 @@
 #include "../display.cpp"
 #include <cstdio>
 int main(int argc, char**) {
-    using namespace genpress;
+    using namespace oldsim;
     for(int test=0;test<12;++test) {
         DisplayState state{};
         display_reset(state);

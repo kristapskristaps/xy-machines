@@ -20,7 +20,7 @@ def item(body, fill, outline="", w=1, mode=0, x=0, y=0):
     binding = ""
     if mode:
         binding = (
-            f' id="genpress_node_{8 + len(nodes)}" transform="matrix(1 0 0 1 {x} {y})"'
+            f' id="oldsim_node_{8 + len(nodes)}" transform="matrix(1 0 0 1 {x} {y})"'
         )
         nodes.append((x, y, mode))
     ink = f' stroke="#{outline * 3}" stroke-width="{w}"' if outline else ""
@@ -129,12 +129,12 @@ for i in range(4):
     box(301 + 22 * i, 190, 17, 3, "4b")
 box(0, 0, 17, 3, "cd", "", 1, 13, 301, 190)
 svg += [
-    '<circle id="genpress_palette_0" cx="640" cy="0" r="1" fill="#969696" stroke="#969696" stroke-width="1"/>',
+    '<circle id="oldsim_palette_0" cx="640" cy="0" r="1" fill="#969696" stroke="#969696" stroke-width="1"/>',
     "</g>",
 ]
 (root / "panel.svg.fragment").write_text("\n".join(svg) + "\n")
 (root / "panel.h").write_text(
-    "#pragma once\nnamespace genpress {\nstruct Part { short x,y,kind; };\nconstexpr Part parts[] = {\n"
+    "#pragma once\nnamespace oldsim {\nstruct Part { short x,y,kind; };\nconstexpr Part parts[] = {\n"
     + "".join("    {%s, %s, %s},\n" % t for t in nodes)
     + "};\n}\n"
 )

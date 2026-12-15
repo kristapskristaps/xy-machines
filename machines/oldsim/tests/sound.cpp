@@ -14,11 +14,11 @@ static void require(bool ok, const char *message) {
 }
 static int control(double x) { return static_cast<int>(x * 2147483647); }
 struct Fixture {
-    genpress::State state;
+    oldsim::State state;
     std::vector<int> memory;
     int p[8], left[64], right[64];
-    Fixture() : memory(genpress::buffer_words, 0x60000000), p{} { genpress::initialize(state); }
-    void run() { genpress::process(state, {memory.data(), genpress::buffer_words}, left, right, p); }
+    Fixture() : memory(oldsim::buffer_words, 0x60000000), p{} { oldsim::initialize(state); }
+    void run() { oldsim::process(state, {memory.data(), oldsim::buffer_words}, left, right, p); }
     void zero() {
         for (unsigned i = 0; i < 64; ++i)
             left[i] = right[i] = 0;
@@ -71,7 +71,7 @@ int main() {
         require(third(model, .3, .2) < .01, "low drive should be gentle");
         require(third(model, .96, .93) > .10, "high drive and squeeze should add grit");
     }
-    require(sizeof(genpress::State) <= opxy::effect_buffered_state_bytes, "state exceeds native slot");
+    require(sizeof(oldsim::State) <= opxy::effect_buffered_state_bytes, "state exceeds native slot");
     Fixture flat;
     double sum = 0;
     unsigned peak_frame = 0;
@@ -95,7 +95,7 @@ int main() {
     }
     require(peak_frame == 512, "flat mode group delay changed");
     require(std::fabs(sum - .25) < .0001, "flat mode DC gain is not unity");
-    genpress::initialize(flat.state);
+    oldsim::initialize(flat.state);
     for (unsigned b = 0; b < 80; ++b) {
         flat.zero();
         flat.run();
@@ -105,7 +105,7 @@ int main() {
     for (opxy::Buffer absent : {opxy::Buffer{nullptr, 0}, opxy::Buffer{flat.memory.data(), 1}}) {
         std::fill(flat.left, flat.left + 64, 123);
         std::fill(flat.right, flat.right + 64, 123);
-        genpress::process(flat.state, absent, flat.left, flat.right, flat.p);
+        oldsim::process(flat.state, absent, flat.left, flat.right, flat.p);
         for (unsigned i = 0; i < 64; ++i)
             require(!flat.left[i] && !flat.right[i], "missing buffer not silent");
     }
@@ -220,7 +220,7 @@ int main() {
             stress.right[i] = -(stress.left[i] / 2);
         }
         if (b == 2500)
-            genpress::initialize(stress.state);
+            oldsim::initialize(stress.state);
         stress.run();
         require(stress.state.delay[0] >= 4 * 65536 && stress.state.delay[1] <= 1500 * 65536,
                 "read head escaped line");

@@ -22,9 +22,9 @@ int main(int argc, char **argv) {
             return 1;
         p[i] = static_cast<int>(x * 2147483647);
     }
-    static int memory[genpress::buffer_words];
-    genpress::State s;
-    genpress::initialize(s);
+    static int memory[oldsim::buffer_words];
+    oldsim::State s;
+    oldsim::initialize(s);
     int interleaved[128], left[64], right[64];
     while (true) {
         const size_t words = std::fread(interleaved, sizeof(int), 128, in);
@@ -38,7 +38,7 @@ int main(int argc, char **argv) {
             left[i] = 2 * i < words ? interleaved[2 * i] : 0;
             right[i] = 2 * i + 1 < words ? interleaved[2 * i + 1] : 0;
         }
-        genpress::process(s, {memory, genpress::buffer_words}, left, right, p);
+        oldsim::process(s, {memory, oldsim::buffer_words}, left, right, p);
         for (unsigned i = 0; i < 64; ++i) {
             interleaved[2 * i] = left[i];
             interleaved[2 * i + 1] = right[i];

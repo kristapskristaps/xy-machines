@@ -1,6 +1,6 @@
 #include "display.h"
 #include "panel.h"
-namespace genpress {
+namespace oldsim {
 using opxy::i32;
 using opxy::u32;
 inline void display_reset(DisplayState& s) { s.header.reset(); s.phase=s.level=0; }

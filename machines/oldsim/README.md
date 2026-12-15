@@ -12,7 +12,7 @@ On FX I or FX II, choose Old Sim, turn up the send and press an encoder to chang
 | Soft keys | 36 | 38 | 72 | 16 | cass | 36 | 38 | 0 |
 | Worn copy | 76 | 64 | 83 | 62 | dub | 53 | 58 | 0 |
 
-Vinyl and cassette progressively soften the top end as Drive rises. Above 50%, Drive fades in a second soft saturation stage. Raising Squeeze increases its contribution and shortens compressor release. Set Noise to zero to hear the distortion on its own.
+Vinyl and cassette progressively soften the top end as Drive rises. Above 50%, Drive fades in a second soft saturation stage. Raising Squeeze increases its contribution and shortens compressor release. Set Noise to zero to hear the distortion on its own. For soft record texture try Vinyl with Noise around 55–70%. A low-pass filter rounds the surface noise and the attack of each dust fleck. Drive and Squeeze can still push the music hard independently.
 
 All numeric controls are percentages. These are starting settings to dial in manually.
 

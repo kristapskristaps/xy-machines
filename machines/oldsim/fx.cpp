@@ -199,12 +199,18 @@ __attribute__((noinline)) void color_block(i32 *out, State &s, u32 ch, i32 hp, i
             s.previous_noise[ch] = white;
             i32 texture = air;
             if (s.vinyl) {
+                // A few linked flecks per second. Independent bits select
+                // occurrence, timing, polarity and level. Round the attack
+                // and roll off the surface bed through the same pole.
                 i32 dust = s.dust[ch];
-                dust -= dust / 4;
-                if (i == (s.dust_seed & 63) && (s.dust_seed >> 26) < 3)
-                    dust = (s.dust_seed & 64 ? -1 : 1) * static_cast<i32>(200000000 + (s.dust_seed & 0x1fffff00));
+                dust -= dust / 8;
+                if ((s.dust_seed >> 24) < 2 && i == (s.dust_seed & 63)) {
+                    const i32 level = 24000000 + static_cast<i32>((s.dust_seed & 0x00ffff80u) << 3);
+                    dust = s.dust_seed & 64 ? -level : level;
+                }
                 s.dust[ch] = dust;
-                texture = blend(air, white / 6 + dust, s.vinyl);
+                s.groove[ch] += (white / 2 + dust - s.groove[ch]) / 4;
+                texture = blend(air, s.groove[ch], s.vinyl);
             }
             value += mul(texture, hiss * 16);
         }
@@ -377,7 +383,7 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
         step_gate[ch] = (target_gate[ch] - s.gate[ch]) / 64;
     }
     const i32 drive_step = (drive - s.drive) / 64, makeup_step = (makeup - s.makeup) / 64;
-    const i32 amount_step = (sat - s.amount) / 64, hiss = mul(mul(noise, 1350000), wet);
+    const i32 amount_step = (sat - s.amount) / 64, hiss = mul(mul(noise, 480000), wet);
     s.dust_seed = s.dust_seed * 1664525u + 1013904223u;
     const i32 hiss_step = (hiss - s.hiss) / 64;
     if (!sat && !s.amount) {

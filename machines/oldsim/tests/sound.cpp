@@ -185,18 +185,30 @@ int main() {
     needle.p[4] = control(.375);
     deck.p[4] = control(.625);
     needle.p[6] = deck.p[6] = control(1);
-    int spikes = 0, hiss = 0;
+    int flecks = 0, hiss = 0, previous = 0, cooldown = 0;
+    double energy = 0;
     for (unsigned b = 0; b < 2400; ++b) {
         needle.zero(); deck.zero();
         needle.run(); deck.run();
         if (b < 160) continue;
         for (unsigned i = 0; i < 64; ++i) {
-            spikes += std::abs(needle.left[i]) > 30000000;
+            const int sample = needle.left[i];
+            require(std::abs(sample) < 8000000, "surface noise peak");
+            require(std::abs(sample - previous) < 3600000, "sharp needle edge");
+            previous = sample;
+            energy += static_cast<double>(sample) * sample;
+            if (cooldown) --cooldown;
+            if (!cooldown && std::abs(sample) > 3700000) {
+                ++flecks;
+                cooldown = 128;
+            }
             hiss += std::abs(deck.left[i]) > 1000000;
-            require(std::abs(deck.left[i]) < 23000000, "dust on the cassette path");
+            require(std::abs(deck.left[i]) < 8000000, "dust on the cassette path");
         }
     }
-    require(spikes > 20 && spikes < 3000 && hiss > 60000, "vinyl clicks and cassette hiss");
+    const double bed = std::sqrt(energy / (2240 * 64));
+    require(bed > 600000 && bed < 1100000, "vinyl surface bed at maximum");
+    require(flecks >= 2 && flecks < 30 && hiss > 60000, "sparse vinyl dust and cassette hiss");
     Fixture pump;
     pump.p[5] = control(1);
     for (unsigned b=0; b<500; ++b) {

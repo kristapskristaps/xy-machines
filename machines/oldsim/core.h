@@ -14,7 +14,7 @@ struct State {
     opxy::i32 dc[2], low[2][2], bass[2], record[2][2];
     opxy::i32 event_scale;
     opxy::u32 platter, dust_seed;
-    opxy::i32 grit, envelope, dust[2], previous_noise[2], vinyl;
+    opxy::i32 grit, envelope, dust[2], groove[2], previous_noise[2], vinyl;
 };
 void initialize(State &state);
 void process(State &state, opxy::Buffer buffer, opxy::Channel left, opxy::Channel right,

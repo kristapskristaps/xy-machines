@@ -1,8 +1,8 @@
-# Gen Press
+# Old Sim
 
-Gen Press is a stereo send effect derived from Gen Tape in xy-machines at c10e493. It keeps Gen Tape's fixed-point saturation, transport, interpolator and dropout engine. It has a separate machine ID so both effects can coexist. See LICENSE for the original MIT attribution.
+Old Sim is a stereo send effect derived from Gen Tape in xy-machines at c10e493. It keeps Gen Tape's fixed-point saturation, transport, interpolator and dropout engine. It has a separate machine ID so both effects can coexist. See LICENSE for the original MIT attribution.
 
-On FX I or FX II, choose Gen Press, turn up the send and press an encoder to change pages. Start on page two and pick a model. Dry fades out the wet return as the stock mixer restores the source.
+On FX I or FX II, choose Old Sim, turn up the send and press an encoder to change pages. Start on page two and pick a model. Dry fades out the wet return as the stock mixer restores the source.
 
 | Setting | Wow | Flutter | Drive | Wear | Model | Squeeze | Noise | Dry |
 |---|---:|---:|---:|---:|---|---:|---:|---:|

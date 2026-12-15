@@ -1,13 +1,13 @@
-# Testing Gen Press on an OP-XY
+# Testing Old Sim on an OP-XY
 
-Checks to run on a device with a firmware that includes Gen Press, from top to bottom, in one project:
+Checks to run on a device with a firmware that includes Old Sim, from top to bottom, in one project:
 each section leaves the project ready for the next. To run only some sections, set up what their first
 line says. Host tests (`python ../open-xy/sdk.py test --machine .`) don't replace these: they can't hear
 the sound or see the screen.
 
 Report a failure with the section, the line and what you saw. A photo of the screen helps.
 
-## Gen Press checks
+## Old Sim checks
 
 - Confirm page one shows Wow, Flutter, Drive and Wear. Check Model, Squeeze, Noise and Dry on page two.
 - Try each recipe in README.md on full drums, sustained chords and a short vocal. Listen for edge clicks on automation and transport resets.
@@ -19,18 +19,18 @@ Report a failure with the section, the line and what you saw. A photo of the scr
 
 - Build a firmware with the machine ([building firmware](https://github.com/etcetc000/open-xy/blob/staging/docs/build.md#3-add-your-machine))
   and install it.
-- Create a new project, **plain**, without Gen Press: give track 1 a stock sound of its own and save it.
+- Create a new project, **plain**, without Old Sim: give track 1 a stock sound of its own and save it.
   Later steps load it as a project that never had the machine.
 - Create another new project, **qa**, for the pass: don't use a project you care about.
 - Track 1: a stock synth, with one note on step 1 lasting a whole bar, so it sounds all the time while
-  the sequencer plays. Track 15 (a send): Gen Press (Shift + track 15's key, then choose it). Turn track 1's
+  the sequencer plays. Track 15 (a send): Old Sim (Shift + track 15's key, then choose it). Turn track 1's
   send to track 15 up.
 - Press play, and leave it playing unless a step says otherwise.
 
 ## Firmware basics
 
 - [ ] The OP-XY boots, and stock engines, effects, the sequencer and project save/load work
-- [ ] Gen Press is in the effect list of tracks 15 and 16 (Shift + their track keys), under its name, and in
+- [ ] Old Sim is in the effect list of tracks 15 and 16 (Shift + their track keys), under its name, and in
       no other track's list
 
 ## Its page and controls
@@ -82,8 +82,8 @@ Unmute it everywhere.
       **qa** loads as last saved
 - [ ] Load **plain**: track 1 has its own sound, nothing of **qa** shows. Load **qa** again: all back
 - [ ] While playing, load **plain** and then **qa** again: nothing freezes, no stray values
-- [ ] Create a new project: put Gen Press on a track; it starts at its defaults
-- [ ] On a firmware without Gen Press, open **qa**: it loads, and the rest of the project plays
+- [ ] Create a new project: put Old Sim on a track; it starts at its defaults
+- [ ] On a firmware without Old Sim, open **qa**: it loads, and the rest of the project plays
 
 ## CPU
 
@@ -100,7 +100,7 @@ Unmute it everywhere.
 Once the machine's catalog entry is merged and released (the beta site from `staging`, open-xy.com from
 `main`; see [submitting a machine](https://github.com/etcetc000/open-xy/blob/staging/docs/catalog.md#submit-a-machine)):
 
-- [ ] The machine list shows Gen Press as Community, with its name, maintainer and description
+- [ ] The machine list shows Old Sim as Community, with its name, maintainer and description
 - [ ] Filtering by its kind (effects) lists it, and filtering by the other kinds doesn't
 - [ ] Searching its name, and each of its keywords, finds it; its details panel lists its keywords, and
       clicking one lists it among that keyword's machines

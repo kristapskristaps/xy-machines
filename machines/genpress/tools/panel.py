@@ -1,4 +1,4 @@
-"""Generate the Gen Press front panel in the SDK's retained SVG format."""
+"""Generate the Old Sim front panel in the SDK's retained SVG format."""
 
 import math
 import re

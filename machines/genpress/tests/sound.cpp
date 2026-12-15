@@ -225,7 +225,7 @@ int main() {
         require(stress.state.delay[0] >= 4 * 65536 && stress.state.delay[1] <= 1500 * 65536,
                 "read head escaped line");
     }
-    std::printf("PASS: Gen Press delay, stale scratch, reset, stereo, routing, "
+    std::printf("PASS: Old Sim delay, stale scratch, reset, stereo, routing, "
                 "bandwidth, Squeeze and control stress; clean 16k/1k %.4f\n",
                 high / mid);
 }

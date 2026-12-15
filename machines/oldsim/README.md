@@ -12,12 +12,12 @@ On FX I or FX II, choose Old Sim, turn up the send and press an encoder to chang
 | Soft keys | 36 | 38 | 72 | 16 | cass | 36 | 38 | 0 |
 | Worn copy | 76 | 64 | 83 | 62 | dub | 53 | 58 | 0 |
 
-Vinyl and cassette progressively soften the top end as Drive rises. Above 50%, Drive fades in a second soft saturation stage. Raising Squeeze increases its contribution and shortens compressor release. Set Noise to zero to hear the distortion on its own. For soft record texture try Vinyl with Noise around 55–70%. A low-pass filter rounds the surface noise and the attack of each dust fleck. Drive and Squeeze can still push the music hard independently.
+Vinyl and cassette progressively soften the top end as Drive rises. Above 50%, Drive fades in a second soft saturation stage. Raising Squeeze increases its contribution and shortens compressor release. Set Noise to zero to hear the distortion on its own. For soft record texture try Vinyl with Noise around 55–70%. Small ticks gather in a rougher patch of the rotation. Occasional softer, longer pops sit near the stereo center. Both fade with the music. Drive and Squeeze can still push the music hard independently.
 
 All numeric controls are percentages. These are starting settings to dial in manually.
 
-- **Clean** starts flat with a 512-frame delay. **Vinyl** adds a bass shelf, rounded 33⅓ RPM drift with Wow and sparse stereo-linked dust with Noise. **Cass** combines brighter hiss with random transport motion. **Dub** darkens the recording and adds differential movement.
-- **Squeeze** uses both input peaks together ahead of the delay to shape transients and bring up quieter sounds. **Drive** warms the body of the sound. **Wear** controls dropouts and pitch snags. Noise follows a stereo average of the send and fades out in rests. The adapter raises the input by eight bits and scales it back on return. Reduce summed send levels if loud sources clip.
+- **Clean** starts flat with a 512-frame delay. **Vinyl** adds a bass shelf, rounded 33⅓ RPM drift with Wow and sparse stereo-linked dust with Noise. **Cass** has smooth band-limited hiss that darkens with Wear and drifts slightly in tone. It adds no vinyl pops. **Dub** darkens the recording and adds differential movement.
+- **Squeeze** uses both input peaks together ahead of the delay to shape transients and bring up quieter sounds. **Drive** warms the body of the sound. **Wear** ages the cassette by reducing high frequencies before introducing dropouts and pitch snags. Vinyl Squeeze adjusts its detector to recent peaks even on quiet sends. For gentle movement try 35%, or push to 75% for a stronger dip after each kick. Noise follows a stereo average of the send and fades out in rests. The adapter raises the input by eight bits and scales it back on return. Reduce summed send levels if loud sources clip.
 
 ## Development
 

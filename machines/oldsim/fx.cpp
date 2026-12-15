@@ -177,6 +177,58 @@ inline i32 overload(i32 x) {
 // The retained low-band gain is stored at half scale so every coefficient stays
 // positive and model changes interpolate safely. Gain and Dry are folded into
 // the block-rate gate target, avoiding another multiply per audio sample.
+// One shared event per block at most. Most are small grains. The slower
+// pressure pulse is rarer, with a different decay and a slightly off-centre image.
+void surface_event(State &s, i32 noise, i32 wear) {
+    u32 r = s.dust_seed;
+    r ^= r << 13;
+    r ^= r >> 17;
+    r ^= r << 5;
+    s.dust_seed = r;
+    s.fleck_frame = 64;
+    if (!s.vinyl || !noise) {
+        s.dust[0] = s.dust[1] = s.pop[0] = s.pop[1] = 0;
+        return;
+    }
+    const u32 chance = 16 + (static_cast<u32>(noise) >> 25) + (static_cast<u32>(wear) >> 26);
+    // A rougher patch passes under the stylus once per revolution.
+    // It changes the chance of ticks without repeating a fixed click.
+    const u32 density = (s.platter >> 29) == 3 ? 3 * chance : chance;
+    if ((r >> 20) >= density) return;
+    s.fleck_frame = r & 63;
+    s.heavy = (r >> 20) < 3;
+    const i32 size = static_cast<i32>((r >> 8) & 4095);
+    const i32 level = s.heavy ? 48000000 + size * 10500 : 12000000 + (size * size) * 5;
+    const i32 pulse = r & 64 ? level : -level;
+    const u32 near = (r >> 7) & 1;
+    s.fleck[near] = pulse;
+    s.fleck[1 - near] = pulse - pulse / 8;
+}
+
+inline i32 surface_sample(State &s, u32 ch, u32 i, i32 white) {
+    // Limit both extremes of tape hiss. Age gently darkens the noise
+    // alongside the recording. No isolated impulse generator on tape.
+    i32 air = 0;
+    if (s.vinyl != full) {
+        s.tape_air[ch] = blend(s.tape_air[ch], white, s.air_tone);
+        s.tape_base[ch] += (s.tape_air[ch] - s.tape_base[ch]) >> 4;
+        air = s.tape_air[ch] - s.tape_base[ch];
+    }
+    if (!s.vinyl) return air;
+    i32 &tick = s.dust[ch], &pop = s.pop[ch];
+    tick -= tick / 4;
+    pop -= pop / 32;
+    if (i == s.fleck_frame) {
+        if (s.heavy) pop = s.fleck[ch];
+        else tick = s.fleck[ch];
+    }
+    // Smooth the leading edge and remove the long DC tail after each pop.
+    s.groove[ch] += (white / 6 + tick + pop - s.groove[ch]) >> 2;
+    s.rumble[ch] += (s.groove[ch] - s.rumble[ch]) >> 5;
+    const i32 groove = s.groove[ch] - s.rumble[ch];
+    return s.vinyl == full ? groove : blend(air, groove, s.vinyl);
+}
+
 template <unsigned noise_mode>
 __attribute__((noinline)) void color_block(i32 *out, State &s, u32 ch, i32 hp, i32 lp,
                                            i32 bass_gain, i32 gate_step, i32 hiss_step) {
@@ -187,31 +239,21 @@ __attribute__((noinline)) void color_block(i32 *out, State &s, u32 ch, i32 hp, i
         if (noise_mode == 2)
             hiss += hiss_step;
         low = blend(low, out[i], lp);
-        bass = blend(bass, low, hp);
-        const i32 colored = ((low - bass) >> 1) + mul(bass, bass_gain);
+        // The second pole follows tape wear independently of input drive.
+        i32 playback = low;
+        if (s.tape_lp) {
+            s.low[ch][1] = blend(s.low[ch][1], low, s.tape_lp);
+            playback = s.low[ch][1];
+        } else {
+            s.low[ch][1] = low;
+        }
+        bass = blend(bass, playback, hp);
+        const i32 colored = ((playback - bass) >> 1) + mul(bass, bass_gain);
         const i32 body = s.grit ? blend(colored, overload(colored), s.grit) : colored;
         i32 value = mul(body, gate) * 4;
         if (noise_mode == 1 || (noise_mode == 2 && hiss)) {
             const i32 white = noise_audio(seed);
-            // High-pass tape hiss. A separate seed keeps dust independent
-            // of transport randomness and consistently positioned in stereo.
-            const i32 air = (white - s.previous_noise[ch]) / 2;
-            s.previous_noise[ch] = white;
-            i32 texture = air;
-            if (s.vinyl) {
-                // A few linked flecks per second. Independent bits select
-                // occurrence, timing, polarity and level. Round the attack
-                // and roll off the surface bed through the same pole.
-                i32 dust = s.dust[ch];
-                dust -= dust / 8;
-                if ((s.dust_seed >> 24) < 2 && i == (s.dust_seed & 63)) {
-                    const i32 level = 24000000 + static_cast<i32>((s.dust_seed & 0x00ffff80u) << 3);
-                    dust = s.dust_seed & 64 ? -level : level;
-                }
-                s.dust[ch] = dust;
-                s.groove[ch] += (white / 2 + dust - s.groove[ch]) / 4;
-                texture = blend(air, s.groove[ch], s.vinyl);
-            }
+            const i32 texture = surface_sample(s, ch, i, white);
             value += mul(texture, hiss * 16);
         }
         out[i] = output(value);
@@ -278,9 +320,11 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     const i32 wow_amount = mul(s.controls[0], full / 2 + s.controls[0] / 2);
     const i32 flutter_amount = mul(s.controls[1], full / 2 + s.controls[1] / 2);
     const i32 sat = s.controls[2], drive_amount = mul(sat, full / 2 + sat / 2);
-    const i32 fail = s.controls[3];
+    const i32 wear = s.controls[3];
     const i32 wet = full - (parameters[7] < 0 ? 0 : parameters[7]);
     const u32 model = parameters[4] < 0 ? 0 : (static_cast<u32>(parameters[4]) >> 29);
+    // Tape age darkens before it starts to snag.
+    const i32 fail = model == 2 ? mul(wear, wear) : wear;
     const i32 squeeze = s.controls[5];
     // Detect a common peak before the delay, keeping stereo transients centered.
     // 512 frames of transport give the detector time to catch a kick.
@@ -303,7 +347,20 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     const i32 release = base_release + mul(mul(s.grit, squeeze), 33000000);
     s.envelope = blend(s.envelope, squeeze ? peak : 0, peak > s.envelope ? 640000000 : release);
     // 1.48x makeup at low levels, decreasing smoothly above the knee.
-    const u32 over = s.envelope > one / 12 ? (s.envelope - one / 12) >> 12 : 0;
+    // Scale the linked detector against recent transients, not the
+    // audio itself. Decay over roughly three seconds, with a quiet-input floor.
+    const i32 fading = s.reference - (s.reference >> 11);
+    s.reference = peak > fading ? peak : fading;
+    i32 sensed = s.envelope;
+    if (model == 1 && squeeze) {
+        const i32 ref = s.reference < 131072 ? 131072 : s.reference;
+        const u32 divisor = static_cast<u32>(ref) >> 6;
+        const u32 ratio = 2147483647u / divisor;
+        const i32 bounded = s.envelope > ref ? ref : s.envelope;
+        const i32 normalized = static_cast<i32>((bounded >> 6) * ratio) >> 5;
+        if (normalized > sensed) sensed = normalized;
+    }
+    const u32 over = sensed > one / 12 ? (sensed - one / 12) >> 12 : 0;
     // Q27 gain, rescaled to retain sub-dB resolution without wide division.
     const i32 pressed = static_cast<i32>(3022000000u / (6200 + over)) * 408;
     const i32 level = blend(one, pressed, squeeze);
@@ -321,15 +378,22 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     const Model &model_data = models[model];
     // Keep the bright transient at light drive. Darken the record path
     // progressively before overload, especially on the cassette deck.
-    const i32 rolloff = model == 1 ? 200000000 : model == 2 ? 365000000 : 0;
+    const i32 rolloff = model == 1 ? 200000000 : model == 2 ? 255000000 : 0;
+    // Ease toward bypass on model changes. Keep the second pole out of
+    // the clean and vinyl paths once settled.
+    const i32 head = model == 2 ? 1400000000 - mul(wear, 880000000) : full;
+    const i32 next = coefficient(s.tape_lp ? s.tape_lp : full, head);
+    s.tape_lp = next == full ? 0 : next;
     const i32 hp = coefficient(s.hp, model_data.hp);
     const i32 lp = coefficient(s.lp, model_data.lp - mul(rolloff, sat));
-    const i32 bump = coefficient(s.bump, model_data.bump),
-              gain = coefficient(s.gain, mul(model_data.gain * 8, level) * 2);
+    const i32 bump = coefficient(s.bump, model_data.bump);
+    const i32 target_gain = mul(model_data.gain * 8, level) * 2;
+    const i32 gain = model == 1 && squeeze && target_gain < s.gain
+        ? blend(s.gain, target_gain, 480000000) : coefficient(s.gain, target_gain);
     i32 wow[2], flutter[2];
     for (u32 ch = 0; ch < 2; ++ch) {
         wow[ch] = smooth_random(s, s.wow[ch], 22000000);
-        flutter[ch] = smooth_random(s, s.flutter[ch], 520000000);
+        flutter[ch] = smooth_random(s, s.flutter[ch], model == 1 || model == 2 ? 215000000 : 520000000);
     }
     // The worn dub deck adds a small differential drift.
     const i32 w[2] = {wow[0], blend(wow[0], wow[1], spread)};
@@ -363,8 +427,8 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     for (u32 ch = 0; ch < 2; ++ch) {
         const i32 tape = (mul(w[ch], wow_amount) / 2048) * 1800;
         const i32 warp = mul(turn, wow_amount) / 64;
-        const i32 drift = blend(tape, warp + tape / 5, s.vinyl);
-        const i32 twitch = (mul(f[ch], flutter_amount) / 2048) * 28;
+        const i32 drift = blend(tape, warp + tape / 10, s.vinyl);
+        const i32 twitch = (mul(f[ch], flutter_amount) / 2048) * (model == 1 || model == 2 ? 50 : 28);
         const i32 snag = s.kind & 1 ? mul(event_envelope, 96 * 65536) : 0;
         target_delay[ch] = base_delay + drift + twitch + (s.kind & 2 ? -snag : snag);
         if (target_delay[ch] < 4 * 65536)
@@ -393,7 +457,9 @@ void process(State &s, opxy::Buffer buffer, opxy::Channel left, opxy::Channel ri
     const i32 ceiling = blend(s.surface >> 7, s.surface >> 5, s.vinyl);
     const i32 depth = ceiling < 480000 ? ceiling : 480000;
     const i32 amount_step = (sat - s.amount) / 64, hiss = mul(mul(noise, depth), wet);
-    s.dust_seed = s.dust_seed * 1664525u + 1013904223u;
+    surface_event(s, noise, wear);
+    // A slow, shallow change in the hiss colour shares the transport drift.
+    s.air_tone = coefficient(s.air_tone, 1040000000 - mul(wear, 500000000) + w[0]);
     const i32 hiss_step = (hiss - s.hiss) / 64;
     if (!sat && !s.amount) {
         for (u32 i = 0; i < 64; ++i) {

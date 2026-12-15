@@ -209,6 +209,29 @@ int main() {
             for (int x : textured.left) require(std::abs(x) < 128, "surface fades on silence");
         }
     }
+    // Check deterministic event statistics over 24 seconds of groove.
+    oldsim::State surface;
+    oldsim::initialize(surface);
+    surface.vinyl = control(1);
+    unsigned small = 0, pops = 0, grouped = 0;
+    for (unsigned b = 0; b < 16538; ++b) {
+        surface.platter += 3462784u;
+        oldsim::surface_event(surface, control(.46), control(.1));
+        if (surface.fleck_frame == 64) continue;
+        if (surface.heavy) ++pops;
+        else ++small;
+        grouped += (surface.platter >> 29) == 3;
+        const double ratio = static_cast<double>(surface.fleck[0]) / surface.fleck[1];
+        require(ratio >= .87 && ratio <= 1.15, "surface pop jumps across stereo field");
+    }
+    require(small > 120 && small < 340 && pops >= 4 && pops <= 23, "sparse pops among finer dust");
+    require(grouped > (small + pops) / 5, "uneven grain around platter");
+    surface.vinyl = 0;
+    for (unsigned b = 0; b < 4000; ++b) {
+        oldsim::surface_event(surface, control(1), control(1));
+        require(surface.fleck_frame == 64, "tape must not fire record pops");
+    }
+    require(rms(12000, 2) < .45 * rms(1000, 2), "cassette playback roll-off");
     Fixture pump;
     pump.p[5] = control(1);
     for (unsigned b=0; b<500; ++b) {

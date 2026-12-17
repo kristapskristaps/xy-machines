@@ -1,5 +1,18 @@
 # Auto Tune hardware measurements
 
+## Local revision, host comparison only
+
+No hardware timings are available for this fork yet. The device numbers below describe upstream only. Build bench/timing.cpp with clang++ -O2 -std=c++11 and include the extension directory and the SDK sdk/include directory. Compare against the original extension by changing only the first include path. Each run processes 84,000 stereo blocks per case. Twelve alternating runs per version on the development Mac gave these median nanoseconds per block.
+
+| Workload | Upstream | Local |
+|---|---:|---:|
+| Smooth 100% | 629.1 | 627.3 |
+| Smooth 67% | 630.5 | 622.4 |
+| Hard 100% | 666.9 | 665.7 |
+| Hard plus Choir, compression and de-essing | 2936.0 | 2945.0 |
+
+These medians cannot predict Blackfin peaks. Profile the complete chain on the device before publication.
+
 ## v0.2.1 review measurement
 
 Measured on OP-XY OS 1.2.1, SDK `429783f8`, with the production DSP at
@@ -100,3 +113,16 @@ tagged pitch-correction release.
 | Diagnostic firmware | `bfcb6fea67b2341ad0f6e61f30c2ccb2cdb795322812a1fd90a091ae2c0e3fe1` |
 | `extension.cpp` | `ee416b37154d95ca405a9c388930f545934a62c2dbdfac1b251d24673771b46f` |
 | `tuner.hpp` | `ec75ed40d2b382c62162c04f0f3684fce1aed5750283f6e74b5e3f71be803399` |
+
+## Harmony branch comparison
+
+A separate paired host run compared the installed c015545 DSP with the harmony revision. Median nanoseconds per stereo block over 12 alternating runs of bench/timing.cpp on the same Mac were as follows.
+
+| Workload | Installed | Harmony |
+|---|---:|---:|
+| Smooth 100% | 642.8 | 639.8 |
+| Smooth 67% | 630.9 | 629.9 |
+| Hard 100% | 673.3 | 671.0 |
+| Hard with Choir and both dynamics | 2983.9 | 2991.9 |
+
+These are host timings only. Hardware average and peak measurements are pending.

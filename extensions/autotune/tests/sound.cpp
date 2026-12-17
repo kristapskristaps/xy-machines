@@ -1,5 +1,6 @@
 #include "extension.cpp"
 #include <cmath>
+#include <initializer_list>
 #include <cstdio>
 #include <cstring>
 
@@ -61,10 +62,10 @@ bool tunes(double input, double target, bool opposite, u32 scale = 2, u32 retune
         expect(std::abs(cents) <= 5.0, "nearest permitted pitch");
 }
 
-double vibrato_error(u32 mode, u32 retune) {
+double vibrato_error(u32 mode, u32 retune, u32 amount = 15) {
     constexpr double c3 = 130.81278265;
     reset_input();
-    prepare_input(mode, retune, 15, 0);
+    prepare_input(mode, retune, amount, 0);
     i32 stereo[2 * block_frames];
     double phase = 0, last_crossing = 0, error = 0;
     i32 previous = 0;
@@ -175,10 +176,10 @@ bool harmonizes(double lead, double expected, double unwanted, u32 choice) {
         expect(harmony.power() > wrong.power() * 6.0, "harmony follows the chosen scale or double");
 }
 
-bool stacks_harmonies(u32 choice, Bin* voices, u32 count) {
+bool stacks_harmonies(u32 choice, Bin* voices, u32 count, u32 mode = 0, u32 mask = 0xab5) {
     constexpr double c4 = 261.625565;
     reset_input();
-    prepare_input(0, 0, 15, 0xab5, {{choice, 7, 0, 0}});
+    prepare_input(mode, 0, 15, mask, {{choice, 7, 0, 0}});
     Bin lead(c4);
     for (u32 start = 0; start < 81920; start += block_frames) {
         i32 stereo[2 * block_frames];
@@ -279,8 +280,121 @@ double dynamics_level(double frequency, i32 amplitude, const VocalChoices& extra
 }
 }
 
+// Sweep across the A4/Bb4 boundary with a small 5 Hz wobble, then sing
+// the next note clearly. Count cycles rendered on the wrong side of the midpoint.
+bool boundary_test(u32 amount, bool descending) {
+    reset_input();
+    prepare_input(2, 0, amount, 0);
+    i32 stereo[2 * block_frames];
+    double phase = 0, last = 0, total = 0;
+    int count = 0, wrong = 0;
+    i32 prev = 0;
+    for (u32 start = 0; start < 2 * sample_rate; start += block_frames) {
+        for (u32 i = 0; i < block_frames; ++i) {
+            const double t = (start + i) / sample_rate;
+            double cents = t < 0.25 ? 0 : t < 1.5 ? 50 + 8 * std::sin(tau * 5 * t) : 100;
+            if (descending) cents = 100 - cents;
+            phase += tau * 440 * std::exp2(cents / 1200) / sample_rate;
+            stereo[2*i] = stereo[2*i+1] = static_cast<i32>(peak *
+                (0.34 * std::sin(phase) + 0.13 * std::sin(2*phase) + 0.06 * std::sin(3*phase)));
+        }
+        process_input(stereo);
+        for (u32 i = 0; i < block_frames; ++i) {
+            const i32 v = stereo[2*i];
+            if (prev <= 0 && v > 0) {
+                const double crossing = start + i - 1 + double(-prev) / (v - prev);
+                if (last > 0) {
+                    const double cents = 1200 * std::log2(sample_rate / (crossing - last) / 440);
+                    if (crossing > 0.55 * sample_rate && crossing < 1.45 * sample_rate)
+                        wrong += descending ? cents < 50 : cents > 50;
+                    if (crossing > 1.85 * sample_rate) {
+                        total += std::abs(cents - (descending ? 0 : 100));
+                        ++count;
+                    }
+                }
+                last = crossing;
+            }
+            prev = v;
+        }
+    }
+    std::printf("amount %u descending %d, wrong cycles %d, final error %.2f cents\n",
+                amount, descending, wrong, total / count);
+    return expect(count > 55 && wrong < 5 && total / count < 4, "hold boundary and follow a real step");
+}
+
+// An off-pitch singer exposes whether the backing tracks the mic or the
+// actual lead. Measure both frequency hypotheses on the rendered audio.
+bool follows_lead(u32 choice, u32 amount, u32 hard, double interval, double stale) {
+    constexpr double input = 432;
+    const double lead = input + (440 - input) * amount / 15.0;
+    Bin expected(lead * interval), unwanted(stale), melody(lead);
+    reset_input();
+    prepare_input(3, hard, amount, 0, {{choice, 5, 0, 0}});
+    for (u32 start = 0; start < 110272; start += block_frames) {
+        i32 stereo[2 * block_frames];
+        for (u32 i = 0; i < block_frames; ++i)
+            stereo[2*i] = stereo[2*i+1] = tone(input, start + i) / 512;
+        process_input(stereo);
+        if (start < 22080) continue;
+        for (u32 i = 0; i < block_frames; ++i) {
+            expected.add(stereo[2*i], start+i);
+            unwanted.add(stereo[2*i], start+i);
+            melody.add(stereo[2*i], start+i);
+        }
+    }
+    const double ratio = expected.power() / (unwanted.power() + 1);
+    std::printf("Harmony %u at %u/15, desired vs stale %.1f dB\n", choice, amount, 10 * std::log10(ratio));
+    return expect(expected.power() > 0.1 * melody.power() && ratio > 10, "harmony tracks corrected lead");
+}
+
+// Tune off isolates the rendered harmony tail. Measure time to exact dry
+// passthrough after an interval jump, before the next note takes over.
+bool release_test(u32 hard) {
+    reset_input();
+    i32 history[2048] = {};
+    int first_dry = -1;
+    double phase = 0;
+    for (int block = 0; block < 240; ++block) {
+        prepare_input(0, hard, 15, 0xab5, {{7, 7, 0, 0}});
+        i32 stereo[2 * block_frames];
+        for (u32 i = 0; i < block_frames; ++i) {
+            phase += tau * (block < 180 ? 220 : 330) / sample_rate;
+            const i32 v = static_cast<i32>(1000000 * std::sin(phase));
+            history[(block * block_frames + i) & 2047] = v;
+            stereo[2*i] = stereo[2*i+1] = v;
+        }
+        process_input(stereo);
+        // The last frame of the release ramp is dry. The next block
+        // may already start the attack for the new note.
+        const u32 last = block_frames - 1;
+        const bool dry = stereo[2*last] == history[(block * block_frames + last - delay) & 2047];
+        if (block == 179 && dry) return expect(false, "choir active before jump");
+        if (block >= 180 && dry && first_dry < 0) first_dry = block - 180;
+    }
+    std::printf("Jump to dry, hard %u: %d blocks\n", hard, first_dry);
+    return expect(first_dry >= 0 && first_dry <= (hard ? 20 : 32), "distant note clears stale harmony");
+}
+
 int main() {
     bool ok = true;
+    for (u32 mask = 1; mask < 4096; ++mask) {
+        Keyboard held = {};
+        u32 n = 0, count = 0;
+        for (u32 i = 0; i < 12; ++i) if (mask & (1u << i)) {
+            held.note({0, 60+i, 100, true});
+            ++n;
+        }
+        if (n <= 4) ok &= expect(Keyboard::decode(held.encode(1), count) == mask && count == n, "chord");
+    }
+    activity({1, 60, 100, true});
+    activity({1, 72, 100, true});
+    activity({1, 60, 0, false});
+    ok &= expect(keyboard.encode(1) == 1, "duplicate pitch class");
+    activity({1, 72, 0, false});
+    u32 count;
+    ok &= expect(Keyboard::decode(keyboard.encode(1), count) == 0xab5 && !count, "release");
+    Bin held[] = {Bin(329.627557), Bin(195.997718), Bin(246.94165)};
+    ok &= stacks_harmonies(0, held, 3, 35, 0x891);
     ok &= tunes(432.0, 440.0, false);
     ok &= tunes(451.0, 440.0, true);
     ok &= tunes(440.0, 440.0, true);
@@ -297,6 +411,15 @@ int main() {
     ok &= tunes(313.0, 329.627557, true, 3, 1, 15, 0, 8192);  // Quiet voice after the mixer.
     ok &= tunes(432.0, 436.266667, true, 2, 1, 8);
     ok &= hard_flattens_vibrato();
+    for (u32 amount : {15u, 12u}) {
+        ok &= boundary_test(amount, false);
+        ok &= boundary_test(amount, true);
+    }
+    ok &= tunes(432.0, 438.4, false, 2, 0, 12);
+    const double natural = vibrato_error(3, 0, 10);
+    std::printf("vibrato mean absolute cents Smooth %.2f Smooth 67%% %.2f Hard %.2f\n",
+                vibrato_error(3, 0), natural, vibrato_error(3, 1));
+    ok &= expect(natural > vibrato_error(3, 0) && natural < 40, "Lower Smooth amount preserves more pitch movement");
     ok &= mono_matches_stereo_renderer();
     ok &= noise_and_reset(0, 1);
     ok &= noise_and_reset(1, 512);
@@ -313,7 +436,38 @@ int main() {
     ok &= stacks_harmonies(5, triad, 2);
     ok &= stacks_harmonies(6, octaves, 2);
     ok &= stacks_harmonies(7, choir, 3);
+    static_assert(live_input::valid_controls(input_controls), "packed settings must fit");
+    static_assert(input_controls.rows[0].count == 30, "all Tune modes visible");
+    static_assert(input_controls.rows[3].count == 11 && input_controls.rows[4].initial == 4,
+                  "harmony has all voicings and starts audible");
+    for (u32 mode = 0; mode < 30; ++mode) {
+        u32 c[] = {mode, 1, 7, 1, 6, 1, 1};
+        const u32 idle = keyboard_options(c, 12);
+        ok &= expect((idle & 1023) == Keyboard::start(5) + (mode == 1 ? 12 : 25 + mode), "idle lead");
+        activity({0, 60, 120, true});
+        const u32 live = keyboard_options(c, 12);
+        ok &= expect((live & 1023) == 1 && (live >> 10) == (idle >> 10), "held controls");
+        activity({0, 60, 0, false});
+        ok &= expect(keyboard_options(c, 12) == idle, "restore lead on release");
+    }
+    Bin close[] = {Bin(174.614116), Bin(220), Bin(329.627557)};
+    Bin wide[] = {Bin(130.812783), Bin(220), Bin(391.995436)};
+    Bin minor[] = {Bin(174.614116), Bin(207.652349), Bin(311.126984)};
+    ok &= stacks_harmonies(8, close, 3, 1, 0);
+    ok &= stacks_harmonies(9, wide, 3, 3);
+    ok &= stacks_harmonies(8, minor, 3, 15, 0);
+    for (u32 mode = 27; mode <= 29; ++mode) {
+        const double ratio = std::exp2((3.0 + 2.0 * (mode - 27)) / 12);
+        ok &= tunes(163, 163 * ratio, true, mode, 0);
+        ok &= tunes(237, 237 * ratio, false, mode, 1);
+    }
     ok &= hard_lock_has_no_sharp_edge();
+    const double detune = std::exp2(7.0 / 1200);
+    ok &= follows_lead(3, 15, 1, detune, 432 * detune);
+    ok &= follows_lead(3, 10, 0, detune, 432 * detune);
+    ok &= follows_lead(1, 8, 0, std::exp2(3.0 / 12), 523.251131);
+    ok &= release_test(1);
+    ok &= release_test(0);
     ok &= expect(dynamics_level(220, 3000000, {{0, 0, 1, 0}}) <
                  dynamics_level(220, 3000000, {}) * 0.68, "compressor tames loud vowels");
     ok &= expect(dynamics_level(220, 500000, {{0, 0, 1, 0}}) ==

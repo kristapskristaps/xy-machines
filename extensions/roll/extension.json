@@ -1,0 +1,7 @@
+{
+  "id": "roll",
+  "name": "Roll",
+  "description": "Click the white encoder in Project Rename, Save As or Sample Rename to roll a name. Click light gray to toggle dates.",
+  "claims": [],
+  "actions": []
+}

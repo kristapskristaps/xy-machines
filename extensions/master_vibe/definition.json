@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "master_vibe",
+  "name": "Master Vibe",
+  "parameters": [
+    {
+      "id": "mode",
+      "label": "mode",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "off",
+          "vinyl",
+          "tape"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "warmth",
+      "label": "warmth",
+      "default": 0.35,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "motion",
+      "label": "motion",
+      "default": 0.23,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "dust",
+      "label": "dust",
+      "default": 0.27,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "tone",
+      "label": "tone",
+      "control": 0,
+      "default": 0.39,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "press",
+      "label": "press",
+      "control": 1,
+      "default": 0.2,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "pops",
+      "label": "pops",
+      "control": 2,
+      "default": 0.16,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "noise",
+      "label": "noise",
+      "control": 3,
+      "default": 0.12,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "display": {
+      "stateBytes": 24,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 21,
+      "texts": 16,
+      "palette": 1
+    }
+  }
+}

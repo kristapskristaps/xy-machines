@@ -191,10 +191,12 @@ class Tuner {
     u32 cursor_, filled_, phase_;
     u32 mono_frames_;
     i32 period_, speed_, wet_, harmony_gain_;
-    i32 note_period_, harmony_period_;
+    i32 note_period_;
+    u32 harmony_key_;
     u32 note_;
     u32 pitch_classes_, amount_, harmony_mode_, harmony_blend_, harmony_voice_;
     bool hard_;
+    i32 lead_shift_, lift_;
 
     static const i32* note_periods() {
         // Full-rate Q12 periods of MIDI 36 through 84, referenced to A4 = 440 Hz.
@@ -225,9 +227,18 @@ class Tuner {
         const bool has_low = (pitch_classes_ & (1u << (low % 12))) != 0;
         const bool has_high = (pitch_classes_ & (1u << (high % 12))) != 0;
         // Approximate the geometric midpoint, the boundary in cents.
-        const i32 span = (notes[low] - notes[high]) / 16;
+        // Divide before squaring so even a sparse Brain mask spanning an octave fits.
+        const i32 span = (notes[low] - notes[high]) / 32;
         const i32 center = (notes[low] + notes[high]) / 2;
-        const i32 midpoint = center - (span * span) / (center / 32);
+        i32 midpoint = center - (span * span) / (center / 128);
+        // Keep an established note through small excursions across a boundary.
+        // Period decreases with pitch. Hard stays responsive to deliberate slides.
+        if (note_period_ && has_low && has_high) {
+            i32 margin = hard_ ? midpoint >> 9 : midpoint >> 7;
+            if (!hard_ && amount_ && amount_ < 15) margin += midpoint >> 8;
+            if (note_ == low) midpoint -= margin;
+            if (note_ == high) midpoint += margin;
+        }
         return has_low && (!has_high || period >= midpoint) ? low : high;
     }
 
@@ -235,11 +246,18 @@ class Tuner {
         if (period != note_period_) {
             note_ = find_target_note(period);
             note_period_ = period;
+            // This quotient depends on the tracker result, not the render phase.
+            // Reuse it across blocks of the same search while the controls stay fixed.
+            const i32 target = note_periods()[note_];
+            // Scale both operands down for widely spaced Brain notes.
+            const i32 delta = period - target;
+            lead_shift_ = (delta >= -524288 && delta < 524288)
+                ? delta * 4096 / (target >> 4) : (delta / 16) * 4096 / (target >> 8);
         }
         return note_;
     }
 
-    i32 harmony_shift(i32 period, u32 lead, i32 degree) const {
+    i32 interval_shift(u32 lead, i32 degree) const {
         if (!degree) return 270;  // Approximately seven cents for the double.
         const i32 direction = degree > 0 ? 1 : -1;
         const u32 degrees = static_cast<u32>(degree * direction);
@@ -249,17 +267,19 @@ class Tuner {
             for (i32 distance = 1; distance < 12; ++distance) {
                 const u32 pitch_class = (static_cast<i32>(lead) + 12 + direction * distance) % 12;
                 if ((pitch_classes_ & (1u << pitch_class)) && ++steps == degrees) {
-                    interval = distance;
+                    interval = harmony_voice_ >= 10 && distance > 6 ? distance - 12 : distance;
                     break;
                 }
             }
         }
-        const i32 note = static_cast<i32>(lead) + interval * direction;
-        const i32* notes = note_periods();
-        const i32 target = note < 0 ? notes[note + 12] * 2 :
-                           note > 48 ? notes[note - 12] / 2 : notes[note];
-        // Q16 ratio with enough headroom at both ends of the tracked range.
-        return ((period - target) / 16) * 4096 / (target >> 8);
+        // Q16 ratio minus unison, rounded for -12 through +12 semitones.
+        // Interval selection depends on the scale degree, not the mic period.
+        static constexpr i32 offsets[] = {
+            -32768, -30820, -28755, -26568, -24251, -21796, -19195, -16439,
+            -13520, -10427, -7150, -3678, 0, 3897, 8026, 12400, 17034,
+            21944, 27146, 32657, 38496, 44682, 51236, 58179, 65536,
+        };
+        return offsets[12 + interval * direction];
     }
 
     template <bool Mono = false>
@@ -374,7 +394,7 @@ class Tuner {
 
     // Keep the voice loops out of the lead renderer's register allocation.
     __attribute__((noinline))
-    void render_harmony(i32* stereo, i32 period, i32 period_step, i32 detected, u32 lead, bool voiced, bool mono) {
+    void render_harmony(i32* stereo, i32 period, i32 period_step, u32 lead, bool voiced, bool mono) {
         static constexpr Voicing presets[] = {
             {0, {}},            // off
             {1, {2}},           // third up
@@ -384,30 +404,46 @@ class Tuner {
             {2, {2, 4}},        // triad
             {2, {-7, 7}},       // octaves
             {3, {-7, 2, 4}},    // choir
+            {3, {-4, -2, 2}},   // close stack, fifth and third below, third above
+            {3, {-7, -2, 4}},   // open stack with octave bass
+            {1, {1}}, {2, {1, 2}}, {3, {1, 2, 3}}, // held chord tones
         };
         if (!harmony_gain_ && harmony_voice_ != harmony_mode_) {
             harmony_voice_ = harmony_mode_;
-            harmony_period_ = 0;
+            harmony_key_ = 0;
             for (auto& voice : harmony_) voice = {};
         }
         const bool active = voiced && filled_ == history_ready && harmony_voice_ &&
             harmony_voice_ == harmony_mode_ && harmony_blend_;
         const i32 target = active ? static_cast<i32>(harmony_blend_) * 4096 / 10 : 0;
         const i32 distance = target - harmony_gain_;
-        const i32 next = distance > -8 && distance < 8 ? target : harmony_gain_ + distance / 4;
+        // The lead cannot reacquire a distant note until all old taps are
+        // silent. Bound the release to three Hard or six Smooth blocks.
+        const i32 release = hard_ ? 956 : 478;  // 70% of 4096 across 3 or 6 blocks
+        const i32 next = !target ? (harmony_gain_ > release ? harmony_gain_ - release : 0)
+            : distance > -8 && distance < 8 ? target : harmony_gain_ + distance / 4;
         if (!harmony_gain_ && !next) return;
         const Voicing& preset = presets[harmony_voice_];
         if (active) {
-            if (detected != harmony_period_) {
+            if (lead + 1 != harmony_key_) {
                 for (u32 i = 0; i < preset.count; ++i)
-                    harmony_[i].shift = harmony_shift(detected, lead, preset.degrees[i]);
-                harmony_period_ = detected;
+                    harmony_[i].shift = interval_shift(lead, preset.degrees[i]);
+                harmony_key_ = lead + 1;
             }
             const i32 reciprocal = phase_reciprocal(period);
+            // Stack on the actual corrected lead, including its residual
+            // vibrato. With tuning off, retain scale-locked backing vocals
+            // and keep Double relative to the dry input.
+            const i32 base = amount_ ? speed_ :
+                preset.degrees[0] ? lead_shift_ * reciprocal / 8 : 0;
+            const i32 tuned = reciprocal + base / 8192;
             for (u32 i = 0; i < preset.count; ++i) {
                 auto& voice = harmony_[i];
-                const i32 speed = voice.shift * reciprocal / 8;
-                voice.speed += (speed - voice.speed) / 4;
+                const i32 speed = base + voice.shift * tuned / 8;
+                // Start in tune while silent. Ease changes to an audible voice.
+                if (!harmony_gain_) voice.speed = speed;
+                else if (hard_) voice.speed += (speed - voice.speed) / 2;
+                else voice.speed += (speed - voice.speed) / 4;
             }
         }
         if (mono) mix_harmony<true>(stereo, period, period_step, preset, next);
@@ -425,7 +461,7 @@ public:
         cursor_ = filled_ = phase_ = 0;
         mono_frames_ = 0;
         period_ = speed_ = wet_ = 0;
-        note_period_ = harmony_period_ = 0;
+        note_period_ = harmony_key_ = 0;
         harmony_voice_ = 0;
         harmony_gain_ = 0;
         for (auto& voice : harmony_) voice = {};
@@ -435,8 +471,15 @@ public:
                  u32 harmony_mode = 0, u32 harmony_blend = 0) {
         constexpr u32 major = 0xab5, minor = 0x5ad;
         const bool was_tracking = tracking();
-        amount_ = mode ? amount : 0;
-        harmony_mode_ = harmony_mode < 8 ? harmony_mode : 0;
+        const u32 next_amount = mode ? amount : 0;
+        if (hard_ != (retune == 1) || next_amount != amount_)
+            note_period_ = harmony_key_ = 0;
+        amount_ = next_amount;
+        // Lift follows speech inflections at a fixed ratio, without note snap.
+        lift_ = mode == 27 ? 12400 : mode == 28 ? 21944 : mode == 29 ? 32657 : 0;
+        const bool stack = harmony_mode == 8 || harmony_mode == 9;
+        const bool keyboard = mode >= 32 && mode <= 35;
+        harmony_mode_ = keyboard ? (mode == 32 ? 0 : mode - 23) : harmony_mode < 10 ? harmony_mode : 0;
         harmony_blend_ = harmony_blend;
         if (was_tracking && !tracking()) reset();
         if (!amount_) wet_ = speed_ = phase_ = 0;
@@ -448,11 +491,12 @@ public:
             pitch_classes = ((intervals << root) | (intervals >> (12 - root))) & chromatic;
         } else {
             const u32 mask = automatic_mask & chromatic;
-            pitch_classes = mode <= 1 && mask ? mask : chromatic;
+            pitch_classes = keyboard && mask ? mask : stack && mode <= 1 ? (mask && mask != chromatic ? mask : major)
+                                  : mode <= 1 && mask ? mask : chromatic;
         }
         if (pitch_classes != pitch_classes_) {
             pitch_classes_ = pitch_classes;
-            note_period_ = harmony_period_ = 0;
+            note_period_ = harmony_key_ = 0;
         }
     }
 
@@ -473,14 +517,21 @@ public:
         const bool pitched = detected && (nearby || (!wet_ && !harmony_gain_));
         const i32 period_step = pitched ? (desired_period - period_) / 256 : 0;
         const i32 initial_period = period_;
+        if (!pitched && !wet_ && !harmony_gain_) note_period_ = harmony_key_ = 0;
         const u32 note = pitched ? target_note(detected) : 0;
         const bool voiced = pitched && amount_;
         i32 target_speed = speed_;
         if (voiced) {
-            const i32 target = note_periods()[note];
-            const i32 shift = ((detected - target) * 4096 / (target >> 4)) * static_cast<i32>(amount_) / 15;
+            const i32 shift = (lift_ ? lift_ : lead_shift_) * static_cast<i32>(amount_) / 15;
             const i32 speed = shift * phase_reciprocal(period_) / 8;
-            target_speed = hard_ ? speed : speed_ + (speed - speed_) / 4;
+            // Smooth follows sustained drift and lets more vibrato through as
+            // Amount falls. Fixed divisors keep this off the software divide path.
+            const i32 diff = speed - speed_;
+            if (hard_) target_speed = speed;
+            else if (amount_ == 15) target_speed += diff / 4;
+            else if (amount_ >= 13) target_speed += diff / 8;
+            else if (amount_ >= 11) target_speed += diff / 16;
+            else target_speed += diff / 32;
         }
         // The cursor is block-aligned. All taps look backward and the ring is
         // longer than the furthest tap plus a block, so writing the block first
@@ -533,7 +584,7 @@ public:
         wet_ = mixed == block_frames ? wet : voiced ? fade_frames : 0;
         timing.end(Stage::lead);
         if ((harmony_mode_ && harmony_blend_) || harmony_gain_)
-            render_harmony(stereo, initial_period, period_step, detected, note, pitched, mono);
+            render_harmony(stereo, initial_period, period_step, note, pitched, mono);
         timing.end(Stage::harmony);
         cursor_ = next;
         filled_ += block_frames;

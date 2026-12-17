@@ -1,0 +1,6 @@
+{
+  "id":"master_vibe","name":"Master Vibe",
+  "description":"Stereo record and cassette colour for the main mix.",
+  "claims":[],"actions":[],
+  "master_processor":{"page":"m3","artwork":"artwork/master_vibe.svg"}
+}

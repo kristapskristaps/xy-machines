@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="222" viewBox="0 0 480 222">
+<path d="M0,0 H480 V222 H0 Z" fill="#000000"/>
+<!-- SDK two-page header: keep this block before machine artwork below y=38. -->
+<path d="M0,0 L480,0 L480,38 L0,38 Z" fill="#000000"/>
+<path id="master_vibe_node_0" transform="matrix(1 0 0 1 0 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="master_vibe_node_1" transform="matrix(1 0 0 1 60 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#323232" stroke="#323232" stroke-width="0.5"/>
+<path id="master_vibe_node_2" transform="matrix(1 0 0 1 120 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.5"/>
+<path id="master_vibe_node_3" transform="matrix(1 0 0 1 180 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#646464" stroke="#646464" stroke-width="0.5"/>
+<path id="master_vibe_node_4" transform="matrix(1 0 0 1 240 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.5"/>
+<path id="master_vibe_node_5" transform="matrix(1 0 0 1 300 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#969696" stroke="#969696" stroke-width="0.5"/>
+<path id="master_vibe_node_6" transform="matrix(1 0 0 1 360 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#AFAFAF" stroke="#AFAFAF" stroke-width="0.5"/>
+<path id="master_vibe_node_7" transform="matrix(1 0 0 1 420 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="0.5"/>
+<text id="master_vibe_text_0" transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_1" transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_2" transform="matrix(1 0 0 1 245 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_3" transform="matrix(1 0 0 1 365 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_4" transform="matrix(1 0 0 1 65 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="master_vibe_text_5" transform="matrix(1 0 0 1 185 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="master_vibe_text_6" transform="matrix(1 0 0 1 305 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="master_vibe_text_7" transform="matrix(1 0 0 1 425 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="master_vibe_text_8" transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_9" transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_10" transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_11" transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="master_vibe_text_12" transform="matrix(1 0 0 1 65 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="master_vibe_text_13" transform="matrix(1 0 0 1 185 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="master_vibe_text_14" transform="matrix(1 0 0 1 305 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="master_vibe_text_15" transform="matrix(1 0 0 1 425 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+
+<path id="master_vibe_node_8" d="M75,0 c0,41.42 -33.58,75 -75,75 s-75,-33.58 -75,-75 s33.58,-75 75,-75 s75,33.58 75,75 Z M73,0 c0,40.32 -32.68,73 -73,73 s-73,-32.68 -73,-73 s32.68,-73 73,-73 s73,32.68 73,73 Z M65,0 c0,35.9 -29.10,65 -65,65 s-65,-29.10 -65,-65 s29.10,-65 65,-65 s65,29.10 65,65 Z M64,0 c0,35.35 -28.65,64 -64,64 s-64,-28.65 -64,-64 s28.65,-64 64,-64 s64,28.65 64,64 Z M56,0 c0,30.93 -25.07,56 -56,56 s-56,-25.07 -56,-56 s25.07,-56 56,-56 s56,25.07 56,56 Z M48,0 c0,26.51 -21.49,48 -48,48 s-48,-21.49 -48,-48 s21.49,-48 48,-48 s48,21.49 48,48 Z M47,0 c0,25.96 -21.04,47 -47,47 s-47,-21.04 -47,-47 s21.04,-47 47,-47 s47,21.04 47,47 Z M39,0 c0,21.54 -17.46,39 -39,39 s-39,-17.46 -39,-39 s17.46,-39 39,-39 s39,17.46 39,39 Z M32,0 c0,17.67 -14.33,32 -32,32 s-32,-14.33 -32,-32 s14.33,-32 32,-32 s32,14.33 32,32 Z " fill="none" stroke="#777777" stroke-width="0.85"/>
+<path id="master_vibe_node_9" d="M27,0 c0,14.91 -12.09,27 -27,27 s-27,-12.09 -27,-27 s12.09,-27 27,-27 s27,12.09 27,27 Z M-23,0 H23 M-17,7 H17 M-11,12 H11 M-7,-14 H7" fill="#4b4b4b" stroke="#969696" stroke-width="1"/>
+<path id="master_vibe_node_10" d="M-24,-65 L-13,-68 M-22,-61 L-12,-64 M21,58 L11,61 M22,62 L12,65 M2,0 c0,1.1 -0.90,2 -2,2 s-2,-0.90 -2,-2 s0.90,-2 2,-2 s2,0.90 2,2 Z " fill="#191919" stroke="#cdcdcd" stroke-width="2"/>
+<path id="master_vibe_node_11" d="M-16,-22 H16 V25 H-16 Z M12,0 c0,6.63 -5.37,12 -12,12 s-12,-5.37 -12,-12 s5.37,-12 12,-12 s12,5.37 12,12 Z M4,0 c0,2.21 -1.79,4 -4,4 s-4,-1.79 -4,-4 s1.79,-4 4,-4 s4,1.79 4,4 Z M-9,38 H9 V82 H-9 Z" fill="#191919" stroke="#969696" stroke-width="1"/>
+<path id="master_vibe_node_12" d="M6,-22 H-6 V-15 H-3 V48 L-61,93 L-66,87 L-83,100 L-71,116 L-54,103 L-57,98 L3,51 V-15 H6 Z M6,0 c0,3.31 -2.69,6 -6,6 s-6,-2.69 -6,-6 s2.69,-6 6,-6 s6,2.69 6,6 Z " fill="#969696" stroke="#cdcdcd" stroke-width="1"/>
+<path id="master_vibe_node_13" d="M-109,-68 H109 L114,-63 V64 H-114 V-63 Z M-104,-54 H104 V24 H-104 Z M-82,63 L-73,34 H73 L82,63 M-93,-7 H93 M-95,-43 H95 M-95,-39 H95 M-104,-61 c0,1.1 -0.90,2 -2,2 s-2,-0.90 -2,-2 s0.90,-2 2,-2 s2,0.90 2,2 Z M-104,57 c0,1.1 -0.90,2 -2,2 s-2,-0.90 -2,-2 s0.90,-2 2,-2 s2,0.90 2,2 Z M108,-61 c0,1.1 -0.90,2 -2,2 s-2,-0.90 -2,-2 s0.90,-2 2,-2 s2,0.90 2,2 Z M108,57 c0,1.1 -0.90,2 -2,2 s-2,-0.90 -2,-2 s0.90,-2 2,-2 s2,0.90 2,2 Z M55,50 c0,2.21 -1.79,4 -4,4 s-4,-1.79 -4,-4 s1.79,-4 4,-4 s4,1.79 4,4 Z M-47,50 c0,2.21 -1.79,4 -4,4 s-4,-1.79 -4,-4 s1.79,-4 4,-4 s4,1.79 4,4 Z M3,42 c0,1.66 -1.34,3 -3,3 s-3,-1.34 -3,-3 s1.34,-3 3,-3 s3,1.34 3,3 Z " fill="none" stroke="#969696" stroke-width="1.5"/>
+<path id="master_vibe_node_14" d="M31,0 c0,17.12 -13.88,31 -31,31 s-31,-13.88 -31,-31 s13.88,-31 31,-31 s31,13.88 31,31 Z M28,0 c0,15.46 -12.54,28 -28,28 s-28,-12.54 -28,-28 s12.54,-28 28,-28 s28,12.54 28,28 Z M26,0 c0,14.36 -11.64,26 -26,26 s-26,-11.64 -26,-26 s11.64,-26 26,-26 s26,11.64 26,26 Z " fill="#191919" stroke="#4b4b4b" stroke-width="2"/>
+<path id="master_vibe_node_15" d="M31,0 c0,17.12 -13.88,31 -31,31 s-31,-13.88 -31,-31 s13.88,-31 31,-31 s31,13.88 31,31 Z M28,0 c0,15.46 -12.54,28 -28,28 s-28,-12.54 -28,-28 s12.54,-28 28,-28 s28,12.54 28,28 Z M26,0 c0,14.36 -11.64,26 -26,26 s-26,-11.64 -26,-26 s11.64,-26 26,-26 s26,11.64 26,26 Z " fill="#191919" stroke="#4b4b4b" stroke-width="2"/>
+<path id="master_vibe_node_16" d="M18,0 c0,9.94 -8.06,18 -18,18 s-18,-8.06 -18,-18 s8.06,-18 18,-18 s18,8.06 18,18 Z M14,0 c0,7.73 -6.27,14 -14,14 s-14,-6.27 -14,-14 s6.27,-14 14,-14 s14,6.27 14,14 Z M10.0,0.0 L16.0,0.0 M5.0,8.7 L8.0,13.9 M-5.0,8.7 L-8.0,13.9 M-10.0,0.0 L-16.0,0.0 M-5.0,-8.7 L-8.0,-13.9 M5.0,-8.7 L8.0,-13.9 " fill="#000000" stroke="#cdcdcd" stroke-width="2.2"/>
+<path id="master_vibe_node_17" d="M18,0 c0,9.94 -8.06,18 -18,18 s-18,-8.06 -18,-18 s8.06,-18 18,-18 s18,8.06 18,18 Z M14,0 c0,7.73 -6.27,14 -14,14 s-14,-6.27 -14,-14 s6.27,-14 14,-14 s14,6.27 14,14 Z M10.0,0.0 L16.0,0.0 M5.0,8.7 L8.0,13.9 M-5.0,8.7 L-8.0,13.9 M-10.0,0.0 L-16.0,0.0 M-5.0,-8.7 L-8.0,-13.9 M5.0,-8.7 L8.0,-13.9 " fill="#000000" stroke="#cdcdcd" stroke-width="2.2"/>
+<path id="master_vibe_node_18" d="M-21,0 H21 V10 H-21 Z M-14,4 H14" fill="#4b4b4b" stroke="#cdcdcd" stroke-width="1"/>
+<path id="master_vibe_node_19" d="M-10,-9 H-4 V9 H-10 Z M4,-9 H10 V9 H4 Z" fill="#cdcdcd" stroke="#cdcdcd" stroke-width="1"/>
+<path id="master_vibe_node_20" d="M-61,14 h3 M45,-20 h2 M-30,-47 h3 M29,31 h2 M-48,24 h1 M12,-59 h2 M-29,52 h3" fill="none" stroke="#cdcdcd" stroke-width="1.5"/>
+<circle id="master_vibe_palette_0" cx="640" cy="0" r="1" fill="#969696" stroke="#969696" stroke-width="1"/>
+</svg>

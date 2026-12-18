@@ -6,7 +6,7 @@ Edit the draft with the stock encoders, then confirm or cancel as usual.
 
 In the name editor, click the light-gray encoder to toggle the device
 date prefix and roll a new name. A brief `date on` or `date off` message shows
-the active mode. Projects and samples each start undated after boot. Dates use YYMMDD. Samples use short names and retain a standalone pitch token such as a3.
+the active mode. Projects and samples each start undated after boot. Dates use YYMMDD. Dated rolls leave one editor position free (14 characters maximum, including spaces and any pitch token). Samples use short names and retain a standalone pitch token such as a3.
 
 Build with an Open-XY SDK checkout that provides the name-editor command.
 

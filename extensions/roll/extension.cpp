@@ -77,7 +77,11 @@ NameDraft name(const NameRequest& request) {
         cursor += 109;
         const char* mood = moods[index >> 4];
         const char* sound = sounds[index & 15u];
-        if (dated && !short_name && length(mood) + length(sound) > 7) continue;
+        // Leave the last editor position free on dated rolls. Budget the
+        // complete name before writing so neither words nor pitches get cut.
+        const u32 size = (dated ? 7u : 0u) + (short_name ? 0u : length(mood) + 1)
+                       + length(sound) + (pitch[0] ? 1 + length(pitch) : 0u);
+        if (size > name_capacity - (dated ? 1u : 0u)) continue;
 
         NameDraft draft = {};
         draft.feedback = feedback;

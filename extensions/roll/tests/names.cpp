@@ -17,6 +17,17 @@ int main() {
     for (opxy::u32 i = 0; prefix[i]; ++i) if (dated.text[i] != prefix[i]) return 3;
     if (dated.length > name_capacity || dated.text[dated.length] || dated.feedback != NameFeedback::date_on) return 4;
 
+    // Check every initial word pair, including pairs that used to fill
+    // all 15 editor positions and leave no headroom on confirmation.
+    request.command = NameCommand::suggest;
+    for (opxy::u32 i = 1; i <= 256; ++i) {
+        roll::cursor = i;
+        const auto title = suggest(request);
+        if (!title.length || title.length > 14 || title.text[title.length] ||
+            roll::length(title.text) != title.length) return 10;
+        for (opxy::u32 j = 0; prefix[j]; ++j) if (title.text[j] != prefix[j]) return 11;
+    }
+
     request.target = NameTarget::sample;
     request.command = NameCommand::suggest;
     request.draft = "source F#3";
@@ -29,6 +40,20 @@ int main() {
     if (dated_sample.feedback != NameFeedback::date_on || dated_sample.length > name_capacity ||
         dated_sample.length < 11 || !roll::same(dated_sample.text + dated_sample.length - 4, " F#3")) return 8;
     for (opxy::u32 i = 0; prefix[i]; ++i) if (dated_sample.text[i] != prefix[i]) return 9;
+
+    request.command = NameCommand::suggest;
+    const char* inputs[] = {"kick", "bass A3", "tone F#3"};
+    const char* endings[] = {"", " A3", " F#3"};
+    for (opxy::u32 i = 0; i < 3; ++i) {
+        request.draft = inputs[i];
+        for (opxy::u32 seed = 1; seed <= 256; ++seed) {
+            roll::cursor = seed;
+            const auto draft = suggest(request);
+            const auto suffix = roll::length(endings[i]);
+            if (draft.length < 10 || draft.length > 14 || draft.text[draft.length] ||
+                !roll::same(draft.text + draft.length - suffix, endings[i])) return 12;
+        }
+    }
 
     request.target = NameTarget::project;
     request.command = NameCommand::toggle_date;

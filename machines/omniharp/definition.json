@@ -194,7 +194,20 @@
     }
   ],
   "presets": {},
-  "resources": {},
+  "resources": {
+    "lifecycle": 1,
+    "controlUpdates": 1,
+    "projectState": 1,
+    "display": {
+      "stateBytes": 28,
+      "stateAlignment": 4,
+      "paths": 4,
+      "points": 14,
+      "nodes": 18,
+      "texts": 27,
+      "palette": 1
+    }
+  },
   "shift": [
     {
       "id": "backing",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
   "kind": "player",
-  "sdk": "1.16",
+  "sdk": "1.41",
   "description": "Play in-key chords, explore 64 sixteen-step progressions with colourful returns or brush the strings in Harp."
 }

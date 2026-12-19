@@ -1,82 +1,167 @@
 <g id="omniharp_panel">
-<rect x="0" y="38" width="480" height="182" fill="#000000"/>
-<text id="omniharp_text" transform="matrix(1 0 0 1 240 82)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="24">Pick root</text>
-<text  transform="matrix(1 0 0 1 76 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">A</text>
-<path d="M16 121 h137" fill="none" stroke="#777777" stroke-width="1"/>
-<rect x="15" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_0" transform="matrix(1 0 0 1 22 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 18 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">F</text>
-<rect x="33" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_1" transform="matrix(1 0 0 1 40 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 36 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="51" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_2" transform="matrix(1 0 0 1 58 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 54 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">G</text>
-<rect x="69" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_3" transform="matrix(1 0 0 1 76 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 72 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="87" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_4" transform="matrix(1 0 0 1 94 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 90 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">A</text>
-<rect x="105" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_5" transform="matrix(1 0 0 1 112 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 108 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="123" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_6" transform="matrix(1 0 0 1 130 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 126 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">B</text>
-<rect x="141" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_7" transform="matrix(1 0 0 1 148 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 144 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">C</text>
-<text  transform="matrix(1 0 0 1 231 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">B</text>
-<path d="M171 121 h137" fill="none" stroke="#777777" stroke-width="1"/>
-<rect x="170" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_8" transform="matrix(1 0 0 1 177 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 173 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="188" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_9" transform="matrix(1 0 0 1 195 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 191 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">D</text>
-<rect x="206" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_10" transform="matrix(1 0 0 1 213 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 209 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="224" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_11" transform="matrix(1 0 0 1 231 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 227 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">E</text>
-<rect x="242" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_12" transform="matrix(1 0 0 1 249 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 245 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">F</text>
-<rect x="260" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_13" transform="matrix(1 0 0 1 267 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 263 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="278" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_14" transform="matrix(1 0 0 1 285 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 281 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">G</text>
-<rect x="296" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_15" transform="matrix(1 0 0 1 303 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 299 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<text  transform="matrix(1 0 0 1 386 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">+</text>
-<path d="M326 121 h137" fill="none" stroke="#777777" stroke-width="1"/>
-<rect x="325" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_16" transform="matrix(1 0 0 1 332 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 328 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">A</text>
-<rect x="343" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_17" transform="matrix(1 0 0 1 350 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 346 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="361" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_18" transform="matrix(1 0 0 1 368 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 364 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">B</text>
-<rect x="379" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_19" transform="matrix(1 0 0 1 386 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 382 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">C</text>
-<rect x="397" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_20" transform="matrix(1 0 0 1 404 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 400 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="415" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_21" transform="matrix(1 0 0 1 422 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 418 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">D</text>
-<rect x="433" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_22" transform="matrix(1 0 0 1 440 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 436 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="451" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_23" transform="matrix(1 0 0 1 458 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 454 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">E</text>
+<!-- SDK two-page header: keep this block before machine artwork below y=38. -->
+<path d="M0,0 L480,0 L480,38 L0,38 Z" fill="#000000"/>
+<path id="omniharp_node_4" transform="matrix(1 0 0 1 0 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="omniharp_node_5" transform="matrix(1 0 0 1 60 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#323232" stroke="#323232" stroke-width="0.5"/>
+<path id="omniharp_node_6" transform="matrix(1 0 0 1 120 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.5"/>
+<path id="omniharp_node_7" transform="matrix(1 0 0 1 180 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#646464" stroke="#646464" stroke-width="0.5"/>
+<path id="omniharp_node_8" transform="matrix(1 0 0 1 240 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.5"/>
+<path id="omniharp_node_9" transform="matrix(1 0 0 1 300 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#969696" stroke="#969696" stroke-width="0.5"/>
+<path id="omniharp_node_10" transform="matrix(1 0 0 1 360 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#AFAFAF" stroke="#AFAFAF" stroke-width="0.5"/>
+<path id="omniharp_node_11" transform="matrix(1 0 0 1 420 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="0.5"/>
+<text id="omniharp_text_0" transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_1" transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_2" transform="matrix(1 0 0 1 245 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_3" transform="matrix(1 0 0 1 365 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_4" transform="matrix(1 0 0 1 65 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="omniharp_text_5" transform="matrix(1 0 0 1 185 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="omniharp_text_6" transform="matrix(1 0 0 1 305 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="omniharp_text_7" transform="matrix(1 0 0 1 425 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="omniharp_text_8" transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_9" transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_10" transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_11" transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="omniharp_text_12" transform="matrix(1 0 0 1 65 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="omniharp_text_13" transform="matrix(1 0 0 1 185 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="omniharp_text_14" transform="matrix(1 0 0 1 305 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="omniharp_text_15" transform="matrix(1 0 0 1 425 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+
+<path d="M151 51 L456 102 L466 112 L466 199 L457 208 L151 208 L142 199 L142 60 Z" fill="#191919" stroke="#999999" stroke-width="1"/>
+<path d="M152 54 L455 105 L460 111 L460 118 L149 66 L149 59 Z" fill="#969696" stroke="#171717" stroke-width="1"/>
+<path d="M149 184 L460 184 L460 199 L455 203 L154 203 L149 198 Z" fill="#4B4B4B" stroke="#171717" stroke-width="1"/>
+<circle cx="304" cy="142" r="36" fill="#111111" stroke="#4B4B4B" stroke-width="1"/>
+<circle cx="304" cy="142" r="30" fill="#000000" stroke="#969696" stroke-width="1"/>
+<circle cx="304" cy="142" r="26" fill="#000000" stroke="#4B4B4B" stroke-width="1"/>
+<circle cx="304" cy="130" r="11" fill="none" stroke="#696969" stroke-width="1"/>
+<circle cx="314" cy="136" r="11" fill="none" stroke="#696969" stroke-width="1"/>
+<circle cx="314" cy="148" r="11" fill="none" stroke="#696969" stroke-width="1"/>
+<circle cx="304" cy="154" r="11" fill="none" stroke="#696969" stroke-width="1"/>
+<circle cx="294" cy="148" r="11" fill="none" stroke="#696969" stroke-width="1"/>
+<circle cx="294" cy="136" r="11" fill="none" stroke="#696969" stroke-width="1"/>
+<circle cx="152" cy="80" r="3" fill="#151515" stroke="#AAAAAA" stroke-width="1"/>
+<path d="M150 81 l4 -2" fill="none" stroke="#aaaaaa" stroke-width="1"/>
+<circle cx="456" cy="132" r="3" fill="#151515" stroke="#AAAAAA" stroke-width="1"/>
+<path d="M454 133 l4 -2" fill="none" stroke="#aaaaaa" stroke-width="1"/>
+<circle cx="152" cy="193" r="3" fill="#151515" stroke="#AAAAAA" stroke-width="1"/>
+<path d="M150 194 l4 -2" fill="none" stroke="#aaaaaa" stroke-width="1"/>
+<circle cx="456" cy="193" r="3" fill="#151515" stroke="#AAAAAA" stroke-width="1"/>
+<path d="M454 194 l4 -2" fill="none" stroke="#aaaaaa" stroke-width="1"/>
+<path d="M166 62 V194" fill="none" stroke="#797979" stroke-width="1"/>
+<circle cx="166" cy="62" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="166" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M178 64 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="178" cy="64" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="178" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M190 66 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="190" cy="66" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="190" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M202 68 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="202" cy="68" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="202" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M214 70 V194" fill="none" stroke="#797979" stroke-width="1"/>
+<circle cx="214" cy="70" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="214" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M226 72 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="226" cy="72" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="226" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M238 74 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="238" cy="74" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="238" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M250 76 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="250" cy="76" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="250" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M262 78 V194" fill="none" stroke="#797979" stroke-width="1"/>
+<circle cx="262" cy="78" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="262" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M274 80 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="274" cy="80" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="274" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M286 82 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="286" cy="82" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="286" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M298 84 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="298" cy="84" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="298" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M310 86 V194" fill="none" stroke="#797979" stroke-width="1"/>
+<circle cx="310" cy="86" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="310" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M322 88 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="322" cy="88" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="322" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M334 90 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="334" cy="90" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="334" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M346 92 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="346" cy="92" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="346" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M358 94 V194" fill="none" stroke="#797979" stroke-width="1"/>
+<circle cx="358" cy="94" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="358" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M370 96 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="370" cy="96" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="370" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M382 98 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="382" cy="98" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="382" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M394 100 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="394" cy="100" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="394" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M406 102 V194" fill="none" stroke="#797979" stroke-width="1"/>
+<circle cx="406" cy="102" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="406" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M418 104 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="418" cy="104" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="418" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M430 106 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="430" cy="106" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="430" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M442 108 V194" fill="none" stroke="#555555" stroke-width="1"/>
+<circle cx="442" cy="108" r="3" fill="#191919" stroke="#cccccc" stroke-width="1"/>
+<circle cx="442" cy="194" r="2" fill="#191919" stroke="#111111" stroke-width="1"/>
+<path d="M154 209 h8 v9 h-8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path d="M166 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M178 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M190 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M202 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M214 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M226 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M238 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M258 209 h8 v9 h-8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path d="M270 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M282 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M294 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M306 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M318 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M330 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M342 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M362 209 h8 v9 h-8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path d="M374 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M386 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M398 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M410 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M422 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path d="M434 212 h8" fill="none" stroke="#888888" stroke-width="2"/>
+<path d="M446 215 h8" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+<path id="omniharp_node_0" d="M0 -45 L0 -30 L0 -15 L0 0 L0 15 L0 30 L0 45 L2 45 L2 30 L2 15 L2 0 L2 -15 L2 -30 L2 -45 Z" fill="#eeeeee" stroke="#ededed" stroke-width="0.6"/>
+<circle id="omniharp_node_12" cx="0" cy="0" r="4" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<path id="omniharp_node_1" d="M0 -45 L0 -30 L0 -15 L0 0 L0 15 L0 30 L0 45 L2 45 L2 30 L2 15 L2 0 L2 -15 L2 -30 L2 -45 Z" fill="#eeeeee" stroke="#ededed" stroke-width="0.6"/>
+<circle id="omniharp_node_13" cx="0" cy="0" r="4" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<path id="omniharp_node_2" d="M0 -45 L0 -30 L0 -15 L0 0 L0 15 L0 30 L0 45 L2 45 L2 30 L2 15 L2 0 L2 -15 L2 -30 L2 -45 Z" fill="#eeeeee" stroke="#ededed" stroke-width="0.6"/>
+<circle id="omniharp_node_14" cx="0" cy="0" r="4" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<path id="omniharp_node_3" d="M0 -45 L0 -30 L0 -15 L0 0 L0 15 L0 30 L0 45 L2 45 L2 30 L2 15 L2 0 L2 -15 L2 -30 L2 -45 Z" fill="#eeeeee" stroke="#ededed" stroke-width="0.6"/>
+<circle id="omniharp_node_15" cx="0" cy="0" r="4" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<circle id="omniharp_node_16" cx="0" cy="0" r="5" fill="#191919" stroke="#eeeeee" stroke-width="1"/>
+<circle id="omniharp_node_17" cx="0" cy="0" r="4" fill="#111111" stroke="#FFFFFF" stroke-width="1"/>
+<text id="omniharp_text_16" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="26px">-</text>
+<text id="omniharp_text_17" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_18" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_19" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_20" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_21" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_22" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_23" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_24" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_25" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15px">-</text>
+<text id="omniharp_text_26" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<circle id="omniharp_palette_0" cx="-25" cy="-25" r="1" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="1"/>
 </g>

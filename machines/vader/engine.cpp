@@ -2,7 +2,7 @@
 #include "tables.hpp"
 #include "controls.hpp"
 #include "control_tables.hpp"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace vader {
 namespace {

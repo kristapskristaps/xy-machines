@@ -1,5 +1,5 @@
 #include "display.h"
-#include <opxy/page_header.hpp>
+#include <opxy/ui/PageHeader.hpp>
 namespace choir {
 namespace {
 using namespace opxy::draw;
@@ -51,15 +51,15 @@ inline void arch(Frame& f,unsigned p,i32 height,i32 lean) {
 }
 }
 void display_reset(DisplayState& state) {state=DisplayState();}
-void display(DisplayState& s,const opxy::draw::Input& in,Frame& f) {
+void display(DisplayState& s,const opxy::SynthScreenInput& in,Frame& f) {
     using namespace opxy::draw;
-    const bool snapshot=!s.initialized || s.track!=in.track;
-    const bool held=in.held_notes>0 && in.held_notes<=128;
-    const bool hit=!snapshot && in.track<8 && s.serial!=in.note_serial;
+    const bool snapshot=!s.initialized || s.track!=in.track().firmwareIndex();
+    const bool held=in.heldNotes().valueOr(opxy::draw::notes_unavailable)>0 && in.heldNotes().valueOr(opxy::draw::notes_unavailable)<=128;
+    const bool hit=!snapshot && in.track().firmwareIndex()<8 && s.serial!=in.noteSerial();
     s.notes.update(in);
-    const i32 dt=clamp(in.elapsed,0,102);
-    i32 target[4];for(unsigned i=0;i<4;++i)target[i]=in.slots[i]<0?0:in.slots[i]>>16;
-    if(snapshot || in.reduced_motion) {
+    const i32 dt=clamp(in.elapsed(),0,102);
+    i32 target[4];for(unsigned i=0;i<4;++i)target[i]=in.slots()[i]<0?0:in.slots()[i]>>16;
+    if(snapshot || in.reducedMotion()) {
         s.phase=0;s.pulse=settle;s.knob_age=settle;s.energy=held?unit:0;
         for(unsigned i=0;i<4;++i)s.values[i]=s.from[i]=s.target[i]=target[i];
     } else {
@@ -73,7 +73,7 @@ void display(DisplayState& s,const opxy::draw::Input& in,Frame& f) {
         if(held)s.phase=(s.phase+static_cast<u32>(dt)*2u)%3600u;
     }
     for(unsigned i=0;i<Frame::node_count;++i)hide(f,i);
-    for(unsigned i=0;i<4;++i)header_amount(f.header[i],header_capacity,in.slots[i]);
+    for(unsigned i=0;i<4;++i)header_amount(f.header[i],header_capacity,in.slots()[i]);
     const i32 a=s.values[0],b=s.values[1],c=s.values[2],d=s.values[3];
     const i32 phase=static_cast<i32>(s.phase);
     const i32 pulse=unit-ease(s.pulse),energy=s.energy;
@@ -85,15 +85,15 @@ void display(DisplayState& s,const opxy::draw::Input& in,Frame& f) {
         const i32 root=i==2?0:d/1800;
         const i32 height=(61+a/3277+order*2-root)*unit+breathe+pulse*4;
         const i32 centre=(74+voice*83)*unit+(voice-2)*(b-16384)/5;
-        if(i<3) {arch(f,i,height,(c/4000)*unit);place(f,i,centre,123*unit,2*unit,4,stroke);}
-        else place(f,3+i-3,centre,123*unit,height/72,4,stroke);
+        if(i<3) {arch(f,i,height,(c/4000)*unit);place(f,i,centre,123*unit,2*unit,4,opxy::draw::Paint::stroke);}
+        else place(f,3+i-3,centre,123*unit,height/72,4,opxy::draw::Paint::stroke);
         for(unsigned ring=0;ring<3;++ring) {
             const unsigned node=5+i*3+ring;
-            place(f,node,centre,123*unit,clamp(800-static_cast<i32>(ring)*170+breathe/26+a/160-root*12,140,1080),4,stroke);
+            place(f,node,centre,123*unit,clamp(800-static_cast<i32>(ring)*170+breathe/26+a/160-root*12,140,1080),4,opxy::draw::Paint::stroke);
         }
     }
     (void)a;(void)d;
 
-    s.initialized=1;s.track=in.track;s.serial=in.note_serial;
+    s.initialized=1;s.track=in.track().firmwareIndex();s.serial=in.noteSerial();
 }
 }

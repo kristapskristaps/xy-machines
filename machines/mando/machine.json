@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.6",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "Dual-oscillator bass synth with a voiced resonant four-pole lowpass and a note-reactive helmet.",
   "presets": "presets"

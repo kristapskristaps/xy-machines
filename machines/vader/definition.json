@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "vader",
   "name": "Vader",
   "parameters": [
@@ -12,7 +12,11 @@
         "minimum": 0,
         "maximum": 48
       },
-      "display": "semitones"
+      "slot": 0,
+      "unit": "semitones",
+      "caption": "valueWithUnit",
+      "precision": 1,
+      "sign": "always"
     },
     {
       "id": "fall",
@@ -23,7 +27,9 @@
         "minimum": 5,
         "maximum": 160
       },
-      "display": "duration"
+      "slot": 1,
+      "unit": "ms",
+      "caption": "valueWithUnit"
     },
     {
       "id": "drive",
@@ -34,7 +40,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "shape",
@@ -43,13 +51,27 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "round",
-          "tube",
-          "diode",
-          "fold"
+          {
+            "id": "round",
+            "label": "round"
+          },
+          {
+            "id": "tube",
+            "label": "tube"
+          },
+          {
+            "id": "diode",
+            "label": "diode"
+          },
+          {
+            "id": "fold",
+            "label": "fold"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "click",
@@ -60,8 +82,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "sub",
@@ -72,8 +96,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "color",
@@ -84,8 +110,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "boost",
@@ -96,8 +124,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -198,5 +228,55 @@
       "palette": 16
     }
   },
-  "press": "page"
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "punch",
+        false,
+        []
+      ],
+      [
+        "fall",
+        false,
+        []
+      ],
+      [
+        "drive",
+        false,
+        []
+      ],
+      [
+        "shape",
+        false,
+        [
+          "round",
+          "tube",
+          "diode",
+          "fold"
+        ]
+      ],
+      [
+        "click",
+        false,
+        []
+      ],
+      [
+        "sub",
+        false,
+        []
+      ],
+      [
+        "color",
+        false,
+        []
+      ],
+      [
+        "boost",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
 }

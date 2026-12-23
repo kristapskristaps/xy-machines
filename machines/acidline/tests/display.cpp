@@ -38,7 +38,7 @@ unsigned changes(const Frame& before, const Frame& after) {
 }
 
 void render(DisplayState& state, const Input& input, Frame& frame) {
-    acidline::display(state, input, frame);
+    acidline::display(state, opxy::SynthScreenInput{input, false, {}, {}, {}}, frame);
     require(opxy::draw::valid(frame), "FAIL display exceeds native frame limits");
 }
 }

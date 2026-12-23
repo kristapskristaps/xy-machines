@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mando",
   "name": "Mando",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 30,
         "maximum": 16040.045298085075
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "resonance",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "drive",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "waves",
@@ -43,13 +49,27 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "S S",
-          "S P",
-          "P S",
-          "P P"
+          {
+            "id": "sS",
+            "label": "S S"
+          },
+          {
+            "id": "sP",
+            "label": "S P"
+          },
+          {
+            "id": "pS",
+            "label": "P S"
+          },
+          {
+            "id": "pP",
+            "label": "P P"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "detune",
@@ -60,8 +80,12 @@
         "minimum": 0,
         "maximum": 0.5
       },
-      "display": "semitones",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "semitones",
+      "caption": "valueWithUnit",
+      "precision": 1,
+      "sign": "always"
     },
     {
       "id": "balance",
@@ -72,8 +96,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "octave",
@@ -82,13 +108,24 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "-12",
-          "0",
-          "+12"
+          {
+            "id": "choice0",
+            "label": "-12"
+          },
+          {
+            "id": "choice1",
+            "label": "0"
+          },
+          {
+            "id": "choice2",
+            "label": "+12"
+          }
         ]
       },
-      "display": "enum",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "keytrack",
@@ -99,8 +136,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -281,5 +320,59 @@
       "palette": 16
     }
   },
-  "press": "page"
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "cutoff",
+        false,
+        []
+      ],
+      [
+        "resonance",
+        false,
+        []
+      ],
+      [
+        "drive",
+        false,
+        []
+      ],
+      [
+        "waves",
+        false,
+        [
+          "sS",
+          "sP",
+          "pS",
+          "pP"
+        ]
+      ],
+      [
+        "detune",
+        false,
+        []
+      ],
+      [
+        "balance",
+        false,
+        []
+      ],
+      [
+        "octave",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2"
+        ]
+      ],
+      [
+        "keytrack",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
 }

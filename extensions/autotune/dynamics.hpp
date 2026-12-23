@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/audio.hpp>
-#include <opxy/q31.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace opxy { namespace extensions { namespace autotune {
 

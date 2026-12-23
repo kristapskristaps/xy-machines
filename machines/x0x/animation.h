@@ -18,8 +18,8 @@ inline void instrument_animation(Frame& frame, opxy::u32 model, opxy::u32 family
     // Printed like a band's emblem: it follows the kick membrane, rather than
     // floating above the kit as a separate, oversized instrument graphic.
     const opxy::i32 logo_scale = 440*kick_skin_scale(model,time,settles[family])/unit;
-    place(frame,body_node+model,240*unit,172*unit,logo_scale,light,stroke);
-    place(frame,moving_node+model,240*unit,172*unit,logo_scale,light,stroke);
+    place(frame,body_node+model,240*unit,172*unit,logo_scale,light,opxy::draw::Paint::stroke);
+    place(frame,moving_node+model,240*unit,172*unit,logo_scale,light,opxy::draw::Paint::stroke);
     drummer_animation(frame,model,family,age,reduced,serial);
     if (!energy) return;
     const DrummerHit& target = drummer_hits[model];
@@ -36,7 +36,7 @@ inline void instrument_animation(Frame& frame, opxy::u32 model, opxy::u32 family
         }
         if (family == 0 && i%2) continue;
         if (family == 2 && i%2 == 0) continue;
-        place(frame,impact_node+i,target.x*unit+px,target.y*unit+py,600+energy/5,i%2 ? 5 : 6,stroke);
+        place(frame,impact_node+i,target.x*unit+px,target.y*unit+py,600+energy/5,i%2 ? 5 : 6,opxy::draw::Paint::stroke);
         turn(frame,impact_node+i,rotation(turn_angle));
     }
 }

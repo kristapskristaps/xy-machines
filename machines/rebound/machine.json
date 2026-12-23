@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.6",
+  "sdk": "^2.0",
   "kind": "effect",
   "description": "Tempo-synced stereo delay with feedback to 150%, soft saturation, feedback filters and variable ping-pong.",
   "dryParameter": "dry",

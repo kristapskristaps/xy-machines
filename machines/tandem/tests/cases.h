@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 namespace split_cases {
 const unsigned count=45;
 inline void parameters(unsigned scene,unsigned block,opxy::i32* p) {

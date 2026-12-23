@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/draw.hpp>
+#include <opxy/ui/Drawing.hpp>
 namespace atlas {
 using Frame=opxy::draw::Frame<3,32,24,0,8>;
 struct DisplayState {
@@ -8,5 +8,5 @@ struct DisplayState {
     opxy::i32 pulse,knob_age,energy,values[4],from[4],target[4];
 };
 void display_reset(DisplayState&);
-void display(DisplayState&,const opxy::draw::Input&,Frame&);
+void display(DisplayState&,const opxy::SynthScreenInput&,Frame&);
 }

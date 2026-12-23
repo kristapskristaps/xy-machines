@@ -1,7 +1,7 @@
 #include "core.h"
 #include "tables.h"
 #include "ladder_tables.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 // Open303 TB_303 ladder/coefficient adaptation via Acid Rain; see NOTICE.md.
 namespace acidline {
 namespace {

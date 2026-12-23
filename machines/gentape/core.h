@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/effect.hpp>
+#include <opxy/effect/Effect.hpp>
 
 namespace gentape {
 // 1500-frame maximum delay + two cubic taps + 64-frame writer lead fits here.

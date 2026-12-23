@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 namespace acidline {
 struct Voice {
     opxy::u32 phase;

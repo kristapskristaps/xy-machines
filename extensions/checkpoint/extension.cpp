@@ -1,4 +1,4 @@
-#include <opxy/extension.hpp>
+#include <opxy/extension/Extension.hpp>
 
 namespace opxy { namespace extensions { namespace checkpoint {
 namespace {

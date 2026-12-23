@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace x0x { namespace dsp {
 // The retained six-word metal_reciprocals slot stores stem anchor/blend in
 // words 0/1; keeping its layout also preserves the frozen legacy test contract.

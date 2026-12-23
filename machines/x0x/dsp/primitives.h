@@ -4,7 +4,7 @@
 #include "drive_curve.h"
 #include "tonal_sine.h"
 #include "cluster_lookup.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace x0x { namespace dsp {
 using opxy::i32;

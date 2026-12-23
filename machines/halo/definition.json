@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "halo",
   "name": "Halo",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "bloom",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "echo",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "shimmer",
@@ -45,7 +51,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "color",
@@ -56,7 +64,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "time",
@@ -67,7 +77,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "division"
+      "slot": 5,
+      "unit": "none",
+      "caption": "division"
     },
     {
       "id": "hold",
@@ -76,11 +88,19 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "hold"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "hold",
+            "label": "hold"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 6,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "dry",
@@ -91,7 +111,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -129,5 +151,53 @@
   "resources": {
     "bufferBytes": 97536,
     "transport": 1
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "distance",
+        false,
+        []
+      ],
+      [
+        "bloom",
+        false,
+        []
+      ],
+      [
+        "echo",
+        false,
+        []
+      ],
+      [
+        "shimmer",
+        false,
+        []
+      ],
+      [
+        "color",
+        false,
+        []
+      ],
+      [
+        "time",
+        false,
+        []
+      ],
+      [
+        "hold",
+        false,
+        [
+          "off",
+          "hold"
+        ]
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

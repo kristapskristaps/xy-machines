@@ -1,5 +1,5 @@
-#include <opxy/extension.hpp>
-#include <opxy/live_input.hpp>
+#include <opxy/extension/Extension.hpp>
+#include <opxy/extension/LiveInput.hpp>
 #include "dynamics.hpp"
 #include "tuner.hpp"
 #include "keys.hpp"

@@ -1,6 +1,6 @@
 #pragma once
 #include "vendor/macro.h"
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 namespace sift {
 struct Voice {
     sift_dsp::macro_voice oscillator;

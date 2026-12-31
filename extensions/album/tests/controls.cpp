@@ -5,6 +5,11 @@ using namespace opxy::recorder;
 using namespace opxy::extensions::album;
 
 namespace {
+u32 notifications;
+void notify(const char*)
+{
+    ++notifications;
+}
 struct Surface {
     u32 count;
     bool clipped;
@@ -21,6 +26,17 @@ void fill(void* context, u32 x, u32 y, u32 w, u32 h, unsigned short)
 
 int main()
 {
+    static_assert(hooks.queued_control == control, "A key claim needs a queued control handler");
+    const extensions::Context context{};
+    const extensions::Actions actions(nullptr, notify);
+    for (u32 flags = 0; flags < 16; ++flags) {
+        const extensions::Control event(flags & 1 ? 50 : 51, flags & 2, flags & 4, false, 0,
+                                        flags & 8 ? 5 : 1);
+        hooks.queued_control(context, event, actions);
+        if (notifications != (flags == 15 ? 1u : 0u)) {
+            return 20;
+        }
+    }
     if (recorderKey(51) != Operation::PlayPause || recorderKey(52) != Operation::Stop ||
         recorderKey(53) != Operation::Select || recorderKey(54) != Operation::Select ||
         recorderKey(50) != Operation::Ignore) {

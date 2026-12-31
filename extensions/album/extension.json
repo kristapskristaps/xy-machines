@@ -3,5 +3,5 @@
   "name": "Album",
   "description": "Hold MIX and tap REC to record the stereo output. Hold MIX to browse and listen to saved takes.",
   "claims": ["mix_recorder"],
-  "actions": []
+  "actions": ["notify"]
 }

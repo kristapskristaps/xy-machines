@@ -6,8 +6,16 @@
 
 namespace opxy::extensions::album {
 using recorder::Operation;
-/// The recorder claim supplies a page rather than note or sequencer events.
-extern constexpr Hooks hooks{};
+/// The runtime registers MIX only for a queued control subscriber.
+/// Acknowledge the chord immediately while the worker reports its outcome.
+void control(const Context&, const Control& event, const Actions& actions)
+{
+    if (event.accepted && event.pressed && event.modifier == 5 && event.key == keys::record &&
+        actions.notify) {
+        actions.notify("album");
+    }
+}
+extern constexpr Hooks hooks = Hooks().with_queued_control(control);
 /// Transport keys on the expanded page only.
 Operation recorderKey(u32 key)
 {

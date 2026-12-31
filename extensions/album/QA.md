@@ -6,8 +6,12 @@ the worker, board messages, PCM conversion, playback and damaged takes.
 
 A development build on OP-XY 1.2.1 recorded a stereo take and replayed it
 cleanly through the built-in speaker. Encoder 3 controlled playback level.
-The review branches separate the panel from the native service and use a
-newer SDK base. Repeat the device pass on the final revisions before release.
+That test used a built-in panel. The separate `album.xymod` still needs the
+following device pass on the candidate loader before release.
+
+- Start with CPU enabled and no built-in recorder. Check normal MIX and REC
+  behavior with the file disabled. Enable the file, restart and verify the
+  loader reports Album active. Repeat with it disabled after testing.
 
 - Check a short MIX tap, an unused hold, REC with and without MIX, and
   releases in both orders. Verify normal transport and mixer operation.

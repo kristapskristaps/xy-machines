@@ -24,11 +24,17 @@ mutually exclusive. Stop playback before starting a recording.
 
 ## Development
 
-Experimental linked extension for the Open-XY SDK branch
+Experimental extension for the Open-XY SDK branch
 [`codex/album-monitor`](https://github.com/kristapskristaps/open-xy/tree/codex/album-monitor).
 The SDK provides the recorder, storage worker and transport. Album supplies
 the controls and display. The collection's pinned SDK does not yet include
-this service. There is no standalone `.xymod` package.
+this service.
+
+In a compatible builder, enable **CPU**, then **Album** under Extensions.
+The builder packages the controls as `album.xymod`. The loader base must
+offer `recorder.stereo`. An older loader needs a firmware update first.
+If Album is already built into your firmware, keep using that version or
+switch to a base without the built-in panel before enabling the file.
 
 From the companion SDK checkout, with `XY_MACHINES` set to this repository,
 run `python sdk.py test --extension "$XY_MACHINES/extensions/album"`.

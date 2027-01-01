@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace x0x { namespace tables {
 extern const opxy::i16 sine[513];
 extern const opxy::u32 tuning[128];

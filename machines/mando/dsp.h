@@ -4,7 +4,7 @@
 #include "four_pole_tables.h"
 #include "half_rate_tables.h"
 #include "tables.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace mando {
 namespace dsp {

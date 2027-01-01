@@ -7,5 +7,6 @@
   "actions": [
     "monitor_input"
   ],
-  "motion": true
+  "motion": true,
+  "sdk": "^2.0"
 }

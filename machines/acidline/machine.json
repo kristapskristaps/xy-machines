@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.6",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "Mono acid voice with saw/triangle/square, resonant four-pole filter, octave-down sine sub, soft clipping and damping.",
   "presets": "presets"

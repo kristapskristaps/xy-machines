@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/page_header.hpp>
+#include <opxy/ui/PageHeader.hpp>
 
 namespace mando {
 using Frame = opxy::draw::Frame<2, 64, 55, 16, 16>;

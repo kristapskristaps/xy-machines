@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace x0x {
 enum Model : opxy::u32 {
     kick, snare, clap, rim, low_tom, mid_tom, high_tom, closed_hat, open_hat,

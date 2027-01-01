@@ -79,7 +79,7 @@ inline void drummer_animation(Frame& frame, opxy::u32 model, opxy::u32 family,
         case drummer_pedal: if (model == kick) { y -= 2*energy; angle = energy/12; } break;
         default: break;
         }
-        place(frame,drummer_node+i,x,y,scale,0,keep);
+        place(frame,drummer_node+i,x,y,scale,0,opxy::draw::Paint::keep);
         turn(frame,drummer_node+i,rotation(angle));
     }
 }

@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/effect.hpp>
-#include <opxy/transport.hpp>
+#include <opxy/effect/Effect.hpp>
+#include <opxy/time/Transport.hpp>
 
 namespace halo_plate {
 const unsigned network_rate=11025;

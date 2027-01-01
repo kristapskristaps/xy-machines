@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "dsp/metallic_state.h"
 #include "dsp/settings.h"
 namespace x0x {

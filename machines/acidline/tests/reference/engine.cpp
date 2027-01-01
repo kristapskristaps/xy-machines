@@ -1,6 +1,6 @@
 #include "core.h"
 #include "tables.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 namespace acidline_legacy {
 namespace {
 using opxy::i32;using opxy::u32;

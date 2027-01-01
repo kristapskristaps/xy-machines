@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/effect.hpp>
+#include <opxy/effect/Effect.hpp>
 
 namespace lustre {
 const opxy::u32 kHistory = 32768;

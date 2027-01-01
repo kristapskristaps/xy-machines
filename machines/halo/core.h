@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/effect.hpp>
-#include <opxy/transport.hpp>
+#include <opxy/effect/Effect.hpp>
+#include <opxy/time/Transport.hpp>
 namespace halo {
 const unsigned rate_numerator = 11025, rate_denominator = 2;
 const unsigned buffer_words = 24384;

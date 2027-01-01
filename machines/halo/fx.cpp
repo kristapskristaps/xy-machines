@@ -3,7 +3,7 @@
 #include "core.h"
 #include "fdn_tables.h"
 #include "tables.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 namespace halo {
 namespace {
 using opxy::i32;

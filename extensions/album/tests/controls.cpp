@@ -37,16 +37,16 @@ int main()
             return 20;
         }
     }
-    if (recorderKey(51) != Operation::PlayPause || recorderKey(52) != Operation::Stop ||
-        recorderKey(53) != Operation::Select || recorderKey(54) != Operation::Select ||
-        recorderKey(50) != Operation::Ignore) {
+    if (recorderKey(kHeldStop) != Operation::DeleteMenu || recorderKey(51) != Operation::PlayPause ||
+        recorderKey(52) != Operation::Stop || recorderKey(53) != Operation::Select ||
+        recorderKey(54) != Operation::Select || recorderKey(50) != Operation::Ignore) {
         return 1;
     }
     if (recorderTurn(0) != Operation::Select || recorderTurn(1) != Operation::Seek ||
         recorderTurn(2) != Operation::Level || recorderTurn(3) != Operation::Ignore) {
         return 2;
     }
-    for (u32 phase = Ready; phase <= Underrun; ++phase) {
+    for (u32 phase = Ready; phase <= Deleting; ++phase) {
         for (u32 full = 0; full < 2; ++full) {
             Surface surface{};
             recorderPanel({static_cast<Phase>(phase), full != 0, 9999, 8115, 8115, 100, 65535,

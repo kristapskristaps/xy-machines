@@ -19,6 +19,9 @@ extern constexpr Hooks hooks = Hooks().with_queued_control(control);
 /// Transport keys on the expanded page only.
 Operation recorderKey(u32 key)
 {
+    if (key == recorder::kHeldStop) {
+        return Operation::DeleteMenu;
+    }
     if (key == 51) {
         return Operation::PlayPause;
     }

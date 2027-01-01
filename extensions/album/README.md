@@ -15,6 +15,14 @@ playing along.
 | MIX held, encoder 3 | Set playback volume from 0 to 100%, initially 12% per boot |
 | MIX held, PLAY or STOP | Play/pause or rewind to the start |
 
+To delete a finished take, hold MIX, select the take while stopped and
+hold STOP for two seconds. Keep MIX held and release STOP. The prompt
+starts on **Cancel**. Check the take number and length, turn encoder 1
+right to **Delete** and press PLAY. Left and right also select the choice.
+STOP or releasing MIX cancels before confirmation. Deletion removes only
+the selected `mix.wav` and cannot be undone. The browser selects the prior
+available take, wrapping if necessary. Other takes retain their numbers.
+
 Wait for **SAVED** before shutdown or storage access. Takes are numbered
 from 0001 through 9999 in `/fat32/album/takeNNNN/mix.wav`. Each minute
 uses about 15.9 MB. A take stops below 2 GiB (about 135 minutes).

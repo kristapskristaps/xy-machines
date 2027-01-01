@@ -81,7 +81,8 @@ struct View {
         number(x + 36 * z, y, z, seconds % 60, 2);
     }
 };
-/// The small badge never draws while idle. Holding MIX replaces the page until release.
+/// The small badge never draws while idle. Holding MIX replaces the page until
+/// release.
 inline void draw(const opxy::recorder::Panel& panel)
 {
     using namespace opxy::recorder;
@@ -91,7 +92,9 @@ inline void draw(const opxy::recorder::Panel& panel)
     if (!full && state == Ready) {
         return;
     }
-    const char* text = state == Ready         ? "READY"
+    const char* text = state == DeleteFailed  ? "DEL ERROR"
+                       : state == Deleting    ? "DELETING"
+                       : state == Ready       ? "READY"
                        : state == Opening     ? "OPENING"
                        : state == Recording   ? "REC"
                        : state == Finishing   ? "SAVING"
@@ -120,6 +123,20 @@ inline void draw(const opxy::recorder::Panel& panel)
         return;
     }
     v.box(0, 0, 480, 220, 0);
+    if (state == ConfirmCancel || state == ConfirmDelete) {
+        const bool remove = state == ConfirmDelete;
+        v.label(12, 10, 2, "ALBUM", grey);
+        v.label(302, 10, 2, "CANNOT UNDO", red);
+        v.label(48, 47, 4, "DELETE TAKE", ink);
+        v.number(336, 47, 4, id, 4);
+        v.timer(193, 90, 2, panel.duration);
+        v.box(30, 124, 198, 45, remove ? 0x3186 : ink);
+        v.box(252, 124, 198, 45, remove ? red : 0x3186);
+        v.label(76, 136, 3, "CANCEL", remove ? ink : 0);
+        v.label(298, 136, 3, "DELETE", remove ? 0 : ink);
+        v.label(36, 190, 2, "1 CHOOSE   PLAY ENTER   STOP BACK", grey);
+        return;
+    }
     v.label(12, 10, 2, "ALBUM", ink);
     v.label(123, 10, 2, "TAKE", grey);
     v.number(181, 10, 2, id, 4);
@@ -157,7 +174,10 @@ inline void draw(const opxy::recorder::Panel& panel)
             v.box(304, 164, level, 6, ink);
         }
         v.number(420, 160, 2, level, 3);
-        v.label(225, 193, 1, "1 TAKE   2 SEEK   PLAY PAUSE   STOP", ink);
+        v.label(225, 193, 1,
+                state == Stopped ? "1 TAKE  2 SEEK  PLAY  HOLD STOP DELETE"
+                                 : "1 TAKE   2 SEEK   PLAY PAUSE   STOP",
+                ink);
         return;
     }
     const u32 levels = panel.peaks;

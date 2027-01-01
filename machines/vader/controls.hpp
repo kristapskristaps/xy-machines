@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/types.hpp>
-#include <opxy/q31.hpp>
+#include <opxy/core/Types.hpp>
+#include <opxy/math/Q31.hpp>
 namespace vader {
 inline opxy::u32 shape_index(opxy::i32 value) {
     return ((static_cast<opxy::u32>(value) >> 16) * 4) >> 15;

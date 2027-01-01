@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace x0x { namespace dsp {
 struct MetalFilterState { opxy::i32 x1, x2, y1, y2; };
 struct MetalState {

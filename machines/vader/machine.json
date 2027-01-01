@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.6",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "Trap 808 bass and kick: mono glide presets, punch transients, hard band-limited drive, wide tone and boost, with a reactive Vader mask.",
   "presets": "presets",

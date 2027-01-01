@@ -57,7 +57,7 @@ void trace(Frame::path_type& path, i32 drive, u32 mode, i32 age, bool pure) {
 
 // Keep all traced pieces in one coordinate system, including their recoil.
 void mask(Frame& frame, u32 node, i32 x, i32 y, i32 scale, i32 lift, Turn turn,
-          u32 shade = 0, Paint paint = keep) {
+          u32 shade = 0, Paint paint = opxy::draw::Paint::keep) {
     x = x * scale >> 10;
     y = y * scale >> 10;
     place(frame, node, 240 * unit + ((x * turn.cos - y * turn.sin) >> 10),
@@ -75,65 +75,65 @@ inline void display_reset(DisplayState& state) {
     for (u32 i = 0; i < 8; ++i) state.visual[i] = 0;
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
     using namespace opxy::draw;
-    const bool snapshot = !state.initialized || state.track != input.track;
-    const bool held = input.held_notes > 0 && input.held_notes <= 128;
-    const i32 elapsed = clamp(input.elapsed, 0, kDuration);
+    const bool snapshot = !state.initialized || state.track != input.track().firmwareIndex();
+    const bool held = input.heldNotes().valueOr(opxy::draw::notes_unavailable) > 0 && input.heldNotes().valueOr(opxy::draw::notes_unavailable) <= 128;
+    const i32 elapsed = clamp(input.elapsed(), 0, kDuration);
     const NoteEvents events = state.notes.update(input);
-    if (snapshot || input.reduced_motion) {
+    if (snapshot || input.reducedMotion()) {
         state.next = 0;
         state.gate = held ? unit : 0;
         for (u32 i = 0; i < 4; ++i) state.ages[i] = kDuration;
-        for (u32 i = 0; i < 8; ++i) state.visual[i] = input.slots[i] >> 21;
+        for (u32 i = 0; i < 8; ++i) state.visual[i] = input.slots()[i] >> 21;
     } else {
         for (u32 i = 0; i < 4; ++i) state.ages[i] = clamp(state.ages[i] + elapsed, 0, kDuration);
         state.gate = follow(state.gate, held ? unit : 0, elapsed);
-        if (input.note_serial != state.serial) {
+        if (input.noteSerial() != state.serial) {
             state.ages[state.next] = 0;
             state.next = (state.next + 1) & 3;
         }
         // Release closes the visor smoothly; it never creates another hit.
         if (events.hold_ended) state.gate = follow(state.gate, 0, elapsed);
         for (u32 i = 0; i < 8; ++i) {
-            state.visual[i] = follow(state.visual[i], input.slots[i] >> 21, elapsed);
+            state.visual[i] = follow(state.visual[i], input.slots()[i] >> 21, elapsed);
         }
     }
     state.initialized = 1;
-    state.track = input.track;
-    state.serial = input.note_serial;
+    state.track = input.track().firmwareIndex();
+    state.serial = input.noteSerial();
     const i32 age = state.ages[(state.next + 3) & 3];
     const i32 impact = remaining(age);
-    const u32 mode = shape_index(input.slots[3]);
+    const u32 mode = shape_index(input.slots()[3]);
     const i32 drive = state.visual[2];
     const char* const titles[8] = {"punch", "fall", "drive", "shape", "click", "sub", "tone", "boost"};
     const char* const modes[4] = {"round", "tube", "diode", "fold"};
     char values[8][header_capacity] = {};
-    for (u32 i = 0; i < 8; ++i) header_amount(values[i], header_capacity, input.slots[i]);
-    integer(values[0], (static_cast<u32>(input.slots[0] >> 16) * 48 + 16384) >> 15, "st");
-    integer(values[1], (control_table(fall_milliseconds, input.slots[1]) + 500) / 1000, "ms");
+    for (u32 i = 0; i < 8; ++i) header_amount(values[i], header_capacity, input.slots()[i]);
+    integer(values[0], (static_cast<u32>(input.slots()[0] >> 16) * 48 + 16384) >> 15, "st");
+    integer(values[1], (control_table(fall_milliseconds, input.slots()[1]) + 500) / 1000, "ms");
     copy(values[3], header_capacity, modes[mode]);
-    integer(values[7], (static_cast<u32>(input.slots[7] >> 16) * 6 + 16384) >> 15, "dB");
+    integer(values[7], (static_cast<u32>(input.slots()[7] >> 16) * 6 + 16384) >> 15, "dB");
     page_header(state.header, input, frame, titles, values, 2);
 
     // Initialize every retained node, including particles hidden this frame.
     for (u32 node = 10; node < Frame::node_count; ++node) hide(frame, node);
     trace(frame.paths[0], 0, 0, age, true);
     trace(frame.paths[1], drive, mode, age, false);
-    place(frame, 0, 87 * unit, 120 * unit, unit, impact > 200 ? 10 : 6, stroke);
-    place(frame, 1, 393 * unit, 120 * unit, unit, impact > 200 ? 14 : 12, stroke);
+    place(frame, 0, 87 * unit, 120 * unit, unit, impact > 200 ? 10 : 6, opxy::draw::Paint::stroke);
+    place(frame, 1, 393 * unit, 120 * unit, unit, impact > 200 ? 14 : 12, opxy::draw::Paint::stroke);
 
     // Four independent impacts survive rapid retriggers. Each is three broken
     // ellipses that counter-rotate and decelerate outward behind the mask.
     for (u32 slot = 0; slot < 4; ++slot) {
         const i32 pulse_age = state.ages[slot];
-        if (pulse_age >= kDuration || input.reduced_motion) continue;
+        if (pulse_age >= kDuration || input.reducedMotion()) continue;
         const i32 progress = ease(pulse_age);
         for (u32 layer = 0; layer < 3; ++layer) {
             const u32 node = layer ? 56 + slot * 2 + layer - 1 : 25 + slot;
             const i32 scale = 950 + (progress * static_cast<i32>(110 + layer * 80) >> 10);
             const i32 shade = clamp(10 - pulse_age / 23 - static_cast<i32>(layer) * 2, 1, 10);
-            place(frame, node, 240 * unit, 123 * unit, scale, static_cast<u32>(shade), stroke);
+            place(frame, node, 240 * unit, 123 * unit, scale, static_cast<u32>(shade), opxy::draw::Paint::stroke);
             turn(frame, node, rotation((layer & 1 ? -1 : 1) * (progress * 180 >> 10) + static_cast<i32>(layer) * 250));
         }
     }
@@ -146,11 +146,11 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
     for (u32 node = 13; node < 18; ++node) mask(frame, node, 0, 0, mask_scale, lift, pose);
     const u32 eye_shade = impact > 320 ? 15 : state.gate > 400 ? 14 : 7;
     for (u32 side = 0; side < 2; ++side) {
-        mask(frame, 10 + side, 0, 0, mask_scale, lift, pose, eye_shade, fill_and_stroke);
-        if (age > 8 && age < 125 && !input.reduced_motion) {
+        mask(frame, 10 + side, 0, 0, mask_scale, lift, pose, eye_shade, opxy::draw::Paint::fill_and_stroke);
+        if (age > 8 && age < 125 && !input.reducedMotion()) {
             const i32 scan = clamp((age - 8) * unit / 117, 0, unit);
             const i32 x = (side ? 1 : -1) * (24 * unit - scan * 9);
-            mask(frame, 54 + side, x, 6 * unit, mask_scale, lift, pose, 15, fill_and_stroke);
+            mask(frame, 54 + side, x, 6 * unit, mask_scale, lift, pose, 15, opxy::draw::Paint::fill_and_stroke);
         }
     }
     // Red ribs charge from the mouth's centre toward its edge.
@@ -159,12 +159,12 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
         const i32 brightness = clamp((drive * 3 / 4 + impact - distance * 130) >> 7, 0, 4);
         if (state.gate || impact || drive > 64)
             mask(frame, 18 + rib, (-14 * unit + static_cast<i32>(rib) * 5734), 53 * unit,
-                 mask_scale, lift, pose, static_cast<u32>(11 + brightness), fill_and_stroke);
+                 mask_scale, lift, pose, static_cast<u32>(11 + brightness), opxy::draw::Paint::fill_and_stroke);
     }
-    if (impact) mask(frame, 24, 0, 57 * unit, mask_scale, lift, pose, impact > 300 ? 14 : 12, fill_and_stroke);
+    if (impact) mask(frame, 24, 0, 57 * unit, mask_scale, lift, pose, impact > 300 ? 14 : 12, opxy::draw::Paint::fill_and_stroke);
 
     // Elliptical spark trajectories stay below the header and above the logo.
-    if (age < 145 && !input.reduced_motion) {
+    if (age < 145 && !input.reducedMotion()) {
         const i32 progress = ease(age);
         for (u32 spark = 0; spark < 12; ++spark) {
             const i32 angle = static_cast<i32>(spark) * 300 + (state.serial & 1 ? 70 : -70);
@@ -172,30 +172,30 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
             const i32 x = (80 + (progress * 26 >> 10)) * direction.cos;
             const i32 y = (47 + (progress * 13 >> 10)) * direction.sin;
             place(frame, 64 + spark, 240 * unit + x, 123 * unit + y,
-                  unit - (progress >> 1), spark % 3 ? 12 + static_cast<u32>(impact > 300) : 9, fill_and_stroke);
+                  unit - (progress >> 1), spark % 3 ? 12 + static_cast<u32>(impact > 300) : 9, opxy::draw::Paint::fill_and_stroke);
             turn(frame, 64 + spark, direction);
         }
     }
-    if (impact && !input.reduced_motion) {
+    if (impact && !input.reducedMotion()) {
         const i32 progress = ease(age);
         for (u32 packet = 0; packet < 6; ++packet) {
             const i32 distance = clamp((progress * 45 >> 10) - static_cast<i32>(packet % 3) * 8, 0, 34);
             const i32 side = packet < 3 ? -1 : 1;
             place(frame, 76 + packet, (240 + side * (100 - distance)) * unit,
                   (119 + static_cast<i32>(packet % 3) * 3) * unit, unit,
-                  packet < 3 ? 8 : 14, fill_and_stroke);
+                  packet < 3 ? 8 : 14, opxy::draw::Paint::fill_and_stroke);
         }
     }
     for (u32 bar = 0; bar < 8; ++bar) {
         const i32 level = drive * static_cast<i32>(8 - bar) / 14 + impact * static_cast<i32>(8 - bar) / 12;
         place(frame, 29 + bar, (354 + static_cast<i32>(bar) * 11) * unit, 170 * unit,
-              unit + clamp(level, 0, unit), bar < static_cast<u32>(drive / 128 + 1) ? 13 : 3, fill_and_stroke);
+              unit + clamp(level, 0, unit), bar < static_cast<u32>(drive / 128 + 1) ? 13 : 3, opxy::draw::Paint::fill_and_stroke);
     }
     const u32 slots[4] = {0, 1, 2, 5};
     for (u32 dial = 0; dial < 4; ++dial) {
-        place(frame, 37 + dial, (40 + static_cast<i32>(dial) * 13) * unit, 169 * unit, unit, 7, stroke);
+        place(frame, 37 + dial, (40 + static_cast<i32>(dial) * 13) * unit, 169 * unit, unit, 7, opxy::draw::Paint::stroke);
         turn(frame, 37 + dial, rotation(-1350 + state.visual[slots[dial]] * 2700 / 1023));
     }
-    place(frame, 41, 240 * unit, 199 * unit, unit, state.gate ? 14 : 3, fill_and_stroke);
+    place(frame, 41, 240 * unit, 199 * unit, unit, state.gate ? 14 : 3, opxy::draw::Paint::fill_and_stroke);
 }
 }

@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "atlas",
   "name": "Atlas",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "timbre",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "morph",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "output",
@@ -45,7 +51,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -89,5 +97,30 @@
       "texts": 0,
       "palette": 8
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "harmonics",
+        false,
+        []
+      ],
+      [
+        "timbre",
+        false,
+        []
+      ],
+      [
+        "morph",
+        false,
+        []
+      ],
+      [
+        "output",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "acidline",
   "name": "Acidline",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "resonance",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "drive",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "env",
@@ -45,7 +51,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "decay",
@@ -56,8 +64,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "wave",
@@ -66,13 +76,24 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Saw",
-          "Triangle",
-          "Square"
+          {
+            "id": "saw",
+            "label": "Saw"
+          },
+          {
+            "id": "triangle",
+            "label": "Triangle"
+          },
+          {
+            "id": "square",
+            "label": "Square"
+          }
         ]
       },
-      "display": "enum",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "sub",
@@ -83,8 +104,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "damp",
@@ -95,8 +118,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -167,5 +192,54 @@
       "palette": 5
     }
   },
-  "press": "page"
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "cutoff",
+        false,
+        []
+      ],
+      [
+        "resonance",
+        false,
+        []
+      ],
+      [
+        "drive",
+        false,
+        []
+      ],
+      [
+        "env",
+        false,
+        []
+      ],
+      [
+        "decay",
+        false,
+        []
+      ],
+      [
+        "wave",
+        false,
+        [
+          "saw",
+          "triangle",
+          "square"
+        ]
+      ],
+      [
+        "sub",
+        false,
+        []
+      ],
+      [
+        "damp",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
 }

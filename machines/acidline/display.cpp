@@ -29,22 +29,22 @@ void trace(Frame& frame, u32 slot, const Point (&route)[route_points], u32 shade
     }
     if (changed && !++path.key)
         ++path.key;
-    place(frame, slot, origin_x, origin_y, 2 * unit, shade, fill_and_stroke);
+    place(frame, slot, origin_x, origin_y, 2 * unit, shade, opxy::draw::Paint::fill_and_stroke);
 }
 
-void update_pulse(DisplayState& state, const Input& input, i32 length) {
-    const bool same_track = state.initialized && state.track == input.track;
-    if (!same_track || input.reduced_motion) {
+void update_pulse(DisplayState& state, const opxy::SynthScreenInput& input, i32 length) {
+    const bool same_track = state.initialized && state.track == input.track().firmwareIndex();
+    if (!same_track || input.reducedMotion()) {
         state.pulse = 0;
-    } else if (state.note_serial != input.note_on_serial) {
+    } else if (state.note_serial != input.noteSerial()) {
         state.pulse = unit;
     } else {
-        const bool held = input.held_notes != 0 && input.held_notes <= 128;
-        const i32 decay = clamp(input.elapsed, 0, 256) * (10 * unit - 7 * length) / unit;
+        const bool held = input.heldNotes().valueOr(opxy::draw::notes_unavailable) != 0 && input.heldNotes().valueOr(opxy::draw::notes_unavailable) <= 128;
+        const i32 decay = clamp(input.elapsed(), 0, 256) * (10 * unit - 7 * length) / unit;
         state.pulse = clamp(state.pulse - decay, held ? unit / 4 : 0, unit);
     }
-    state.track = input.track;
-    state.note_serial = input.note_on_serial;
+    state.track = input.track().firmwareIndex();
+    state.note_serial = input.noteSerial();
     state.initialized = 1;
 }
 }
@@ -55,23 +55,23 @@ inline void display_reset(DisplayState& state) {
     state.pulse = 0;
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
     const char* const titles[8] = {"Flow", "Bite", "Burn", "Sweep", "Length", "Shape", "Body", "Shade"};
     const char* const waves[3] = {"saw", "tri", "sqr"};
-    const u32 shape = (static_cast<u32>(input.slots[5]) >> 16) * 3 >> 15;
+    const u32 shape = (static_cast<u32>(input.slots()[5]) >> 16) * 3 >> 15;
     char values[8][header_capacity] = {};
     for (u32 slot = 0; slot < 8; ++slot)
-        header_amount(values[slot], header_capacity, input.slots[slot]);
+        header_amount(values[slot], header_capacity, input.slots()[slot]);
     copy(values[5], header_capacity, waves[shape]);
     page_header(state.header, input, frame, titles, values, first_header);
 
-    const i32 flow = input.slots[0] >> 21;
-    const i32 bite = input.slots[1] >> 21;
-    const i32 burn = input.slots[2] >> 21;
-    const i32 sweep = input.slots[3] >> 21;
-    const i32 length = input.slots[4] >> 21;
-    const i32 body = input.slots[6] >> 21;
-    const i32 shade = input.slots[7] >> 21;
+    const i32 flow = input.slots()[0] >> 21;
+    const i32 bite = input.slots()[1] >> 21;
+    const i32 burn = input.slots()[2] >> 21;
+    const i32 sweep = input.slots()[3] >> 21;
+    const i32 length = input.slots()[4] >> 21;
+    const i32 body = input.slots()[6] >> 21;
+    const i32 shade = input.slots()[7] >> 21;
     update_pulse(state, input, length);
 
     const i32 waveform[3][4] = {{-4, -1, 2, 4}, {-4, 0, 4, 0}, {-4, -4, 4, 4}};
@@ -110,7 +110,7 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
         const i32 part = along % unit;
         const auto a = cut[edge], b = cut[edge + 1];
         const auto p = plate_point(a.x + (b.x - a.x) * part / unit, a.y + (b.y - a.y) * part / unit);
-        place(frame, node, p.x, p.y, unit, 0, keep);
+        place(frame, node, p.x, p.y, unit, 0, opxy::draw::Paint::keep);
     }
 }
 }

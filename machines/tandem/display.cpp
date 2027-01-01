@@ -1,5 +1,5 @@
 #include "display.h"
-#include <opxy/page_header.hpp>
+#include <opxy/ui/PageHeader.hpp>
 namespace tandem {
 namespace {
 using namespace opxy::draw;
@@ -51,15 +51,15 @@ inline void arch(Frame& f,unsigned p,i32 height,i32 lean) {
 }
 }
 void display_reset(DisplayState& state) {state=DisplayState();}
-void display(DisplayState& s,const opxy::draw::Input& in,Frame& f) {
+void display(DisplayState& s,const opxy::SynthScreenInput& in,Frame& f) {
     using namespace opxy::draw;
-    const bool snapshot=!s.initialized || s.track!=in.track;
-    const bool held=in.held_notes>0 && in.held_notes<=128;
-    const bool hit=!snapshot && in.track<8 && s.serial!=in.note_serial;
+    const bool snapshot=!s.initialized || s.track!=in.track().firmwareIndex();
+    const bool held=in.heldNotes().valueOr(opxy::draw::notes_unavailable)>0 && in.heldNotes().valueOr(opxy::draw::notes_unavailable)<=128;
+    const bool hit=!snapshot && in.track().firmwareIndex()<8 && s.serial!=in.noteSerial();
     s.notes.update(in);
-    const i32 dt=clamp(in.elapsed,0,102);
-    i32 target[4];for(unsigned i=0;i<4;++i)target[i]=in.slots[i]<0?0:in.slots[i]>>16;
-    if(snapshot || in.reduced_motion) {
+    const i32 dt=clamp(in.elapsed(),0,102);
+    i32 target[4];for(unsigned i=0;i<4;++i)target[i]=in.slots()[i]<0?0:in.slots()[i]>>16;
+    if(snapshot || in.reducedMotion()) {
         s.phase=0;s.pulse=settle;s.knob_age=settle;s.energy=held?unit:0;
         for(unsigned i=0;i<4;++i)s.values[i]=s.from[i]=s.target[i]=target[i];
     } else {
@@ -73,7 +73,7 @@ void display(DisplayState& s,const opxy::draw::Input& in,Frame& f) {
         if(held)s.phase=(s.phase+static_cast<u32>(dt)*2u)%3600u;
     }
     for(unsigned i=0;i<Frame::node_count;++i)hide(f,i);
-    for(unsigned i=0;i<4;++i)header_amount(f.header[i],header_capacity,in.slots[i]);
+    for(unsigned i=0;i<4;++i)header_amount(f.header[i],header_capacity,in.slots()[i]);
     const i32 a=s.values[0],b=s.values[1],c=s.values[2],d=s.values[3];
     const i32 phase=static_cast<i32>(s.phase);
     const i32 pulse=unit-ease(s.pulse),energy=s.energy;
@@ -81,16 +81,16 @@ void display(DisplayState& s,const opxy::draw::Input& in,Frame& f) {
     // Two phase lenses cross through a tightly spaced interference engraving.
     for(unsigned p=0;p<3;++p) {
         capsule(f,p,(110-static_cast<i32>(p)*10)*unit,(76-static_cast<i32>(p)*10)*unit,phase+static_cast<i32>(p)*600,(2+b/6000)*unit);
-        place(f,p,240*unit,123*unit,2*unit,4,stroke);
+        place(f,p,240*unit,123*unit,2*unit,4,opxy::draw::Paint::stroke);
     }
     for(unsigned i=0;i<21;++i) {
         const i32 at=static_cast<i32>(i)-10;
         const i32 offset=floor_q10(sine(phase+at*100)*(energy*3));
-        place(f,3+i,240*unit,(123+at*5)*unit+offset,unit,4,stroke);
+        place(f,3+i,240*unit,(123+at*5)*unit+offset,unit,4,opxy::draw::Paint::stroke);
         turn(f,3+i,rotation((a-16384)/1200+sine(phase+at*80)/70));
     }
     (void)c;(void)d;(void)pulse;
 
-    s.initialized=1;s.track=in.track;s.serial=in.note_serial;
+    s.initialized=1;s.track=in.track().firmwareIndex();s.serial=in.noteSerial();
 }
 }

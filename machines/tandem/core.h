@@ -1,6 +1,6 @@
 #pragma once
 #include "vendor/macro.h"
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 namespace tandem {
 struct Shape {
     opxy::u32 ratio, pulse, up, down;

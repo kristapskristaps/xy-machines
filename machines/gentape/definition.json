@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "gentape",
   "name": "Gen Tape",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "flutter",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "saturate",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "failure",
@@ -45,7 +51,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "model",
@@ -54,13 +62,27 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "clean",
-          "VHS",
-          "cass",
-          "dict"
+          {
+            "id": "clean",
+            "label": "clean"
+          },
+          {
+            "id": "vhs",
+            "label": "VHS"
+          },
+          {
+            "id": "cass",
+            "label": "cass"
+          },
+          {
+            "id": "dict",
+            "label": "dict"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "spread",
@@ -71,7 +93,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "noise",
@@ -82,7 +106,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "dry",
@@ -93,12 +119,64 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {},
   "resources": {
     "bufferBytes": 16416
   },
-  "press": "page"
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "wow",
+        false,
+        []
+      ],
+      [
+        "flutter",
+        false,
+        []
+      ],
+      [
+        "saturate",
+        false,
+        []
+      ],
+      [
+        "failure",
+        false,
+        []
+      ],
+      [
+        "model",
+        false,
+        [
+          "clean",
+          "vhs",
+          "cass",
+          "dict"
+        ]
+      ],
+      [
+        "spread",
+        false,
+        []
+      ],
+      [
+        "noise",
+        false,
+        []
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
 }

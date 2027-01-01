@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.6",
+  "sdk": "^2.0",
   "kind": "effect",
   "description": "A blooming stereo plate with diffuse echoes, octave shimmer and hold.",
   "dryParameter": "dry",

@@ -1,7 +1,7 @@
 // 48 kHz to 44.1 kHz: 147 phases, 8-tap Blackman-windowed sinc.
 // Padded to the existing 24-sample history; exact unity DC gain in every phase.
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace atlas {
 static const opxy::i16 resample_coefficients[147][24] = {
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 222, -2696, 18858, 18858, -2696, 222, 0, 0, 0, 0, 0, 0, 0, 0, 0},

@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace x0x { namespace pcm {
 struct Sample { const opxy::u8* data; opxy::u32 frames, rate; };
 const opxy::u32 sample_count = 19;

@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/page_header.hpp>
+#include <opxy/ui/PageHeader.hpp>
 namespace x0x {
 using Frame = opxy::draw::Frame<0, 0, 109, 16, 10>;
 struct DisplayState {

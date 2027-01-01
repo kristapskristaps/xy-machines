@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Kristaps Dreija. See LICENSE and PROVENANCE.md.
 #include "core.h"
 #include "tables.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace halo_plate {
 namespace {

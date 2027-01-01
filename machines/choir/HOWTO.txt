@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play one note at a time. Choose a Chord and turn
+Voicing to move its notes around the root. Sweep Colour while the chord rings.
+Use Root to bring the bass note forward.

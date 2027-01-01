@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Hold one note. Choose an Interval and add a little
+Detune for beating. Sweep Timbre to shape the tone, then increase Motion for a
+less static sound.

@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play a repeated bass note. Set Wave and Filter, then
+close Cutoff and add Reso. Turn Envelope to shape each onset. Add Detune for
+beating or Drive for more bite.

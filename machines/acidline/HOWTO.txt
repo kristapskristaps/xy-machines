@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play a low, short bass pattern. Open Flow for
+brightness and raise Bite for a sharper filter peak. Turn Sweep and Length
+together to shape the attack. Add Body for more low end.

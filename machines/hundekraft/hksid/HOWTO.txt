@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play a repeating lead. Pick a Wave, then sweep Color.
+Turn Cutoff down, raise Reso gently and sweep Cutoff back up to find a sharper
+chip tone.

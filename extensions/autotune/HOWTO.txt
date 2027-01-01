@@ -1,0 +1,4 @@
+Aux 5 > M1. Select the input with knob 1 and click to monitor. Hold Shift and
+set Tune, Speed and Amount on knobs 2-4. Try Smooth at 80%. Still holding
+Shift, tap M1 for Harmony, Mix, compression and de-essing. Tap M1 again to
+return.

@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Hold one note. Blend the four Divider controls one at
+a time to build an organ tone. Sweep Formant1 and Formant2 for vowel colours.
+Add Reso gently to emphasize them.

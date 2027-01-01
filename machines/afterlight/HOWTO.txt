@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send a short chord into the reverb.
+Raise Decay to extend the tail and Bloom to soften its arrival. Press any
+encoder for the second row. Increase Predelay to leave space for the attack.

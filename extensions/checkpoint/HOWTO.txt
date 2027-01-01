@@ -1,0 +1,3 @@
+Hold Metronome and tap + to store or replace the current scene checkpoint.
+Hold Metronome and tap - to recall it, or REC to undo the last recall.
+Playback keeps running. The checkpoint is temporary.

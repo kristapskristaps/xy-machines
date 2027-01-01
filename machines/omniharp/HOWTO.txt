@@ -1,0 +1,3 @@
+Choose a polyphonic sound, then select Omniharp under Players. In Song, set
+Key to C and play the white keys F, D, G, B for C, Am, F, G. Click an encoder
+to change pages. Adjust Strum and Gap, then play the chord again.

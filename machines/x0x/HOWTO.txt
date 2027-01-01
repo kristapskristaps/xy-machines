@@ -1,0 +1,4 @@
+Instrument > Shift + M1. Select a pad. Hold Shift and turn encoder 1 for drum
+type or 2 for choke group. Set open and closed hats to the same numbered
+group. Release Shift, adjust Style and Tune, then press any encoder for the
+second row.

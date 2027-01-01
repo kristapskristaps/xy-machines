@@ -247,3 +247,11 @@ CI runs workflow tests, collection host checks and native compilation. Shared
 tooling changes also need the pinned SDK public check. Each published machine
 keeps its own tag, commit, catalog path and hardware CPU evidence. No local test,
 preview or build authorizes device operations.
+
+## Short module guides
+
+Keep a plain-text `HOWTO.txt` beside each machine or extension manifest. Lead with the track or gesture,
+then give a playable example and an important limit or way to stop. Use printable ASCII and line breaks.
+Keep the file within 512 bytes and the joined text within 240 characters. Run
+`python -m unittest discover -s tests -p test_guides.py` to check the collection.
+The guide travels with the source. It appears in new builds made with an SDK that supports `how_to`.

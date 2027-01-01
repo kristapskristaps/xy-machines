@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play spaced notes. Set Ratio for the overtone spacing
+and Index for a brighter strike. Lengthen Decay for ringing bells. Add
+Feedback slowly for a rougher edge.

@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Hold a note. Turn Harmonic to detune the two
+oscillators or land on a musical interval. Increase Timbre for sync. Sweep
+Morph for pulse width and Output for the alternate mix.

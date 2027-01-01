@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send drums through it. Lower Bits for
+grainy steps or Rate for a rougher, pitched edge. Bring up Drive gradually and
+adjust Dry to keep the attack clear.

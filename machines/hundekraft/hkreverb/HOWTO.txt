@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send a short chord. Set Time so the
+tail fades before the next change. Adjust Diffuse to soften the reflections
+and Tone to keep the return out of the way.

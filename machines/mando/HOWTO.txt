@@ -1,0 +1,4 @@
+Instrument > Shift + M1. Play a bass line. Set Cutoff low, then raise Reso and
+add Drive. Press any encoder to change rows. Turn Detune slightly for
+beating and Balance to blend the oscillators. Hold Shift while turning for
+fine control.

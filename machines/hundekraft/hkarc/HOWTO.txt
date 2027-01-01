@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play short notes. Turn Strike for the onset, then add
+Hiss for a noisy edge. Try Current and Carbon on a held note and adjust Ratio
+to change the pitched component.

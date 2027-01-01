@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send single hits. Set Time for the
+repeats and add Feedback slowly. Raise Age and Flutter to roughen the echoes.
+Reduce Feedback to let the repeats die away.

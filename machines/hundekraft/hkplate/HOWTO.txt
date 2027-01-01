@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send a snare or clap. Raise Decay until
+the tail fills the gap between hits. Add Predelay to separate the dry attack
+and adjust Tone for brightness.

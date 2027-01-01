@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play a chord. Raise Detune from zero until the voices
+spread. Turn Morph to change the shape. Blend in Sub for weight and add Drive
+gradually.

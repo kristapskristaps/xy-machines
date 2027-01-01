@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Hold a chord and sweep Wave to scan the table. Add
+Detune for width. Raise Reso gently, then move Cutoff to bring out different
+harmonics.

@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send a chord and let the tail build.
+Turn on Freeze, then vary Size and Shimmer for a floating layer. Switch Freeze
+off and reduce Decay to let it fade.

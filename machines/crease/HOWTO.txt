@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Hold a low note. Set Harmonic for the shaper curve,
+raise Timbre to drive it harder and sweep Morph to change the overtones. Turn
+Alt mix toward the sine for a smoother sound.

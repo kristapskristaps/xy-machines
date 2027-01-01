@@ -1,0 +1,4 @@
+FX 15/16 > Shift + M1. Raise the send. Play a note. Turn Size for echo
+spacing and PingPong for stereo movement. Press an encoder to reach its
+alternate control. Keep Feedback below 100% for fading repeats. Turn it down
+if the echoes build.

@@ -1,0 +1,3 @@
+Hold MIX + tap REC to start or finish. Wait for SAVED. Hold MIX for PLAY/STOP
+and knobs 1-3 (take, seek, volume). Stopped, keep MIX held and hold STOP 2s.
+Check take, select Delete and press PLAY to erase. Release MIX to cancel.

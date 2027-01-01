@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Send a short loop. Set Time and Size,
+then vary Density to break the sound into grains. Freeze a fragment, sweep
+Pitch and add Space. Release Freeze to follow the loop again.

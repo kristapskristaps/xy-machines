@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Feed in a phrase and turn on Freeze.
+Scan Position, adjust Size for grain length and raise Density to overlap the
+grains. Turn Freeze off to take in new audio.

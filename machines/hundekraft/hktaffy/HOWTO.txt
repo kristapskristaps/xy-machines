@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play a repeating note. Choose Wave, then sweep Bend
+for a more elastic tone. Adjust Envelope for movement on each hit and raise
+Reso for a sharper peak.

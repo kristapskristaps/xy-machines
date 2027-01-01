@@ -1,0 +1,3 @@
+Instrument > Shift + M1. Play a held melody. Move Harmonic, then sweep Timbre
+and Morph for vowel-like changes. Turn Body to blend in the rounder sound
+underneath.

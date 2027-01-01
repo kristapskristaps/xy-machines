@@ -1,0 +1,3 @@
+FX 15/16 > Shift + M1. Raise the send. Feed in a chord and try Capture. Adjust
+Size and Shape to change the room, then Length and Absorb to shape the tail.
+Compare the result with Capture off.
